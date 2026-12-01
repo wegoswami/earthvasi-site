@@ -1,0 +1,22 @@
+{
+  "brand": "EarthVasi",
+  "owner": "Suraj Kumar",
+  "email": "support@earthvasi.com",
+  "phone": "",
+  "address": "",
+  "domain": "https://www.earthvasi.com",
+  "city": "Gaya, Bihar",
+  "grievance_name": "Suraj Kumar",
+  "windows_url": "#download",
+  "android_url": "#download",
+  "updated": "14 November 2026",
+  "quota_chat": 40,
+  "quota_agent": 10,
+  "quota_news": 5,
+  "quota_tts": 20,
+  "price_premium_monthly_inr": 399,
+  "price_premium_yearly_inr": 2999,
+  "domain_bare": "https://earthvasi.com",
+  "google_site_verification": "",
+  "cf_beacon_token": ""
+}
