@@ -217,17 +217,14 @@ header.top .wrap {
   color: var(--text);
 }
 
-.brand-mark {
-  width: 28px;
-  height: 28px;
+.brand-logo {
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  display: inline-grid;
-  place-items: center;
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 700;
+  object-fit: cover;
+  border: 1px solid var(--border);
   flex-shrink: 0;
+  display: block;
 }
 
 nav.top-nav {
@@ -853,6 +850,32 @@ details p {
   margin-bottom: 0;
 }
 
+.cta-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  display: block;
+  margin: 0 auto 14px;
+}
+
+.about-brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.about-brand img {
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
 /* Footer */
 footer.f {
   border-top: 1px solid var(--border);
@@ -876,6 +899,18 @@ footer.f a {
 }
 
 footer.f a:hover {
+  color: var(--text);
+}
+
+footer.f a.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
   color: var(--text);
 }
 

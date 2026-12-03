@@ -34,7 +34,7 @@ const ORG_LD = {
   '@type': 'Organization',
   name: B.brand,
   url: `${DOMAIN}/`,
-  logo: `${DOMAIN}/favicon.svg`,
+  logo: `${DOMAIN}/logo.png`,
   email: B.email,
   sameAs: ['https://github.com/wegoswami'],
   founder: { '@type': 'Person', name: B.owner },
@@ -110,7 +110,9 @@ function buildHead({ title, desc, canonical, ogType = 'website', ld = [], noinde
 <link rel="alternate" type="application/rss+xml" title="EarthVasi Blog RSS" href="/feed.xml">
 <meta name="robots" content="${robots}">
 <meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/logo.png" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/logo.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -148,7 +150,7 @@ function buildHeader(activePath) {
     '<a href="/download.html">Download Free</a>';
   return `<header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>${esc(B.brand)}</span></a>
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.png" alt="EarthVasi" width="32" height="32"><span>${esc(B.brand)}</span></a>
     <nav class="top-nav" aria-label="Main navigation">${links}</nav>
     <div class="top-cta">
       <a class="btn btn-primary btn-sm" href="/download.html">Download Free</a>
@@ -164,7 +166,7 @@ function buildFooter() {
   <div class="wrap">
     <div class="cols">
       <div>
-        <h4>${esc(B.brand)}</h4>
+        <a class="footer-brand" href="/"><img class="brand-logo" src="/logo.png" alt="EarthVasi" width="32" height="32"><span>${esc(B.brand)}</span></a>
         <p>Offline-first personal AI assistant and animated desktop companion for Windows and Android.</p>
       </div>
       <div>
@@ -239,6 +241,7 @@ function writePage(fname, { title, desc, body, ld = [], layout = 'prose', crumbs
 
 function ctaBand(title = 'Try EarthVasi free today', text = 'Zero accounts, zero API keys to paste. Start with offline voice tools on Windows and Android.') {
   return `<div class="ctaband">
+  <img class="cta-logo" src="/logo.png" alt="" width="48" height="48" loading="lazy">
   <h2>${title}</h2>
   <p class="lead" style="margin:0 auto">${text}</p>
   <div class="btn-row">
@@ -800,7 +803,13 @@ writePage('about.html', {
   body: `
 <div class="crumbs"><a href="/">Home</a> &rsaquo; About</div>
 <h1>About EarthVasi</h1>
-<p class="lead">EarthVasi is an offline-first personal AI assistant and animated screen companion for Windows and Android, built by ${esc(B.owner)} in India for users worldwide.</p>
+<div class="card about-brand">
+  <img src="/logo.png" alt="Official EarthVasi logo" width="80" height="80">
+  <div>
+    <h2 style="margin:0 0 6px;font-size:1.35rem">${esc(B.brand)}</h2>
+    <p style="margin:0">Offline-first personal AI assistant and animated screen companion for Windows and Android, built by ${esc(B.owner)} in India for users worldwide.</p>
+  </div>
+</div>
 
 <h2>Key facts at a glance</h2>
 <div class="tw">
@@ -857,7 +866,7 @@ for (const post of BLOG_POSTS) {
       keywords: post.keywords.join(', '),
       image: `${DOMAIN}/og.jpg`,
       author: { '@type': 'Person', name: B.owner },
-      publisher: { '@type': 'Organization', name: B.brand, logo: { '@type': 'ImageObject', url: `${DOMAIN}/favicon.svg` } },
+      publisher: { '@type': 'Organization', name: B.brand, logo: { '@type': 'ImageObject', url: `${DOMAIN}/logo.png` } },
       mainEntityOfPage: url,
       inLanguage: 'en'
     }
@@ -1251,7 +1260,10 @@ fs.writeFileSync(
     display: 'browser',
     background_color: '#f8fafc',
     theme_color: '#0f766e',
-    icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }]
+    icons: [
+      { src: '/logo.png', sizes: '200x200', type: 'image/png', purpose: 'any' },
+      { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }
+    ]
   }, null, 2),
   'utf-8'
 );
