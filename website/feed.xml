@@ -1,1 +1,101 @@
-<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>EarthVasi Blog</title><link>https://www.earthvasi.com/blog/</link><description>Voice assistant and offline AI guides</description><item><title>What Is an AI Desktop Pet, and Is It Useful?</title><link>https://www.earthvasi.com/blog/what-is-an-ai-desktop-pet/</link><guid>https://www.earthvasi.com/blog/what-is-an-ai-desktop-pet/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>An AI desktop pet is an animated character on your screen with an assistant behind it. What it does and who it is for.</description></item><item><title>Track Daily Expenses by Voice in Hindi</title><link>https://www.earthvasi.com/blog/track-daily-expenses-by-voice/</link><guid>https://www.earthvasi.com/blog/track-daily-expenses-by-voice/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>Log chai, auto and grocery spending by speaking Hindi or Hinglish, and ask for totals, offline.</description></item><item><title>Set Reminders by Voice in Hindi, Offline</title><link>https://www.earthvasi.com/blog/set-reminders-by-voice-in-hindi/</link><guid>https://www.earthvasi.com/blog/set-reminders-by-voice-in-hindi/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>How to set reminders by speaking Hindi or Hinglish, with examples for time, date and repeat, working without internet.</description></item><item><title>Offline AI Assistant for Android: What Works Without Internet</title><link>https://www.earthvasi.com/blog/offline-ai-assistant-for-android/</link><guid>https://www.earthvasi.com/blog/offline-ai-assistant-for-android/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>What an offline assistant on Android can do without internet, and when you still need an online AI. A clear list.</description></item><item><title>How to Clean a Slow Windows PC: 8 Safe Steps</title><link>https://www.earthvasi.com/blog/how-to-clean-a-slow-windows-pc/</link><guid>https://www.earthvasi.com/blog/how-to-clean-a-slow-windows-pc/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>Eight safe steps to speed up a slow Windows PC: junk files, startup apps, storage, updates and more.</description></item><item><title>Hinglish Voice Commands List: Copy-Ready Phrases for Your Assistant</title><link>https://www.earthvasi.com/blog/hinglish-voice-commands-list/</link><guid>https://www.earthvasi.com/blog/hinglish-voice-commands-list/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>A copy-ready list of Hinglish, Hindi and English voice commands for reminders, notes, music, reels, PC cleaning and more.</description></item><item><title>Hindi Voice Assistant for PC: Setup and Commands That Work</title><link>https://www.earthvasi.com/blog/hindi-voice-assistant-for-pc/</link><guid>https://www.earthvasi.com/blog/hindi-voice-assistant-for-pc/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>How to talk to a Windows PC in Hindi and Hinglish. Voice commands, reminders and cleaning, with and without internet.</description></item><item><title>Free vs Premium AI Assistant: What You Get and When to Upgrade</title><link>https://www.earthvasi.com/blog/free-vs-premium-ai-assistant/</link><guid>https://www.earthvasi.com/blog/free-vs-premium-ai-assistant/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>A clear comparison of the free offline plan and the Premium plan: features, price, and who should upgrade.</description></item><item><title>How to Control Your PC with Your Voice, Step by Step</title><link>https://www.earthvasi.com/blog/control-your-pc-with-your-voice/</link><guid>https://www.earthvasi.com/blog/control-your-pc-with-your-voice/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>Open apps, search, change volume and control music on Windows by speaking. A practical checklist that needs no special hardware.</description></item><item><title>Auto-Scroll Reels on Android by Voice, Hands-Free</title><link>https://www.earthvasi.com/blog/auto-scroll-reels-on-android-by-voice/</link><guid>https://www.earthvasi.com/blog/auto-scroll-reels-on-android-by-voice/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>How to scroll reels, like videos and change songs on Android by speaking, and what permission is needed.</description></item><item><title>Android Accessibility Permission Explained: Is It Safe?</title><link>https://www.earthvasi.com/blog/android-accessibility-permission-explained/</link><guid>https://www.earthvasi.com/blog/android-accessibility-permission-explained/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>What Android&#x27;s Accessibility permission lets an assistant do, why it is sensitive, and how to switch it off at any time.</description></item><item><title>AI Tutor for Students in Hindi: How to Study Smarter</title><link>https://www.earthvasi.com/blog/ai-tutor-for-students-hindi/</link><guid>https://www.earthvasi.com/blog/ai-tutor-for-students-hindi/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>How students can use an AI tutor in Hindi and English for doubts, practice and revision, and the limits to remember.</description></item><item><title>AI Assistant Privacy Checklist: 8 Questions to Ask Before You Install</title><link>https://www.earthvasi.com/blog/ai-assistant-privacy-checklist/</link><guid>https://www.earthvasi.com/blog/ai-assistant-privacy-checklist/</guid><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><description>Eight questions to check an AI assistant app for privacy: permissions, data storage, accounts, payments and deletion.</description></item></channel></rss>
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>EarthVasi Blog</title>
+  <link>https://www.earthvasi.com/blog/</link>
+  <atom:link href="https://www.earthvasi.com/feed.xml" rel="self" type="application/rss+xml" />
+  <description>Practical guides on offline-first AI assistants, voice commands, Windows optimization, and Android privacy.</description>
+  <language>en-us</language>
+  <item>
+    <title>What Is an AI Desktop Pet, and Is It Useful?</title>
+    <link>https://www.earthvasi.com/blog/what-is-an-ai-desktop-pet/</link>
+    <guid>https://www.earthvasi.com/blog/what-is-an-ai-desktop-pet/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>An AI desktop pet is an animated character on your screen backed by a real voice and task assistant. Learn how it works, what it does, and who it helps.</description>
+  </item>
+  <item>
+    <title>Voice Commands List: 25+ Copy-Ready Phrases for Your Assistant</title>
+    <link>https://www.earthvasi.com/blog/voice-commands-list/</link>
+    <guid>https://www.earthvasi.com/blog/voice-commands-list/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Copy-ready English voice commands for reminders, notes, expense tracking, Windows cleanup, media playback, and custom routines.</description>
+  </item>
+  <item>
+    <title>Voice Assistant for Windows PC: Setup and Commands That Work</title>
+    <link>https://www.earthvasi.com/blog/voice-assistant-for-windows-pc/</link>
+    <guid>https://www.earthvasi.com/blog/voice-assistant-for-windows-pc/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Set up a fast, privacy-first voice assistant on Windows 10 and Windows 11. Open apps, manage reminders, and clean junk files hands-free.</description>
+  </item>
+  <item>
+    <title>How to Control Your PC with Your Voice, Step by Step</title>
+    <link>https://www.earthvasi.com/blog/control-your-pc-with-your-voice/</link>
+    <guid>https://www.earthvasi.com/blog/control-your-pc-with-your-voice/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Open apps, adjust volume, control media, and automate daily workflows on Windows using voice commands—no extra hardware required.</description>
+  </item>
+  <item>
+    <title>Set Reminders by Voice Without Internet</title>
+    <link>https://www.earthvasi.com/blog/set-reminders-by-voice-offline/</link>
+    <guid>https://www.earthvasi.com/blog/set-reminders-by-voice-offline/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Create one-time and recurring reminders by speaking naturally—stored locally on Windows and Android so alerts fire reliably offline.</description>
+  </item>
+  <item>
+    <title>How to Track Daily Expenses by Voice, Offline</title>
+    <link>https://www.earthvasi.com/blog/track-daily-expenses-by-voice/</link>
+    <guid>https://www.earthvasi.com/blog/track-daily-expenses-by-voice/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Log coffee, transit, and grocery purchases in seconds just by speaking—and ask for daily or monthly totals with local on-device storage.</description>
+  </item>
+  <item>
+    <title>Offline AI Assistant for Android: What Works Without Internet</title>
+    <link>https://www.earthvasi.com/blog/offline-ai-assistant-for-android/</link>
+    <guid>https://www.earthvasi.com/blog/offline-ai-assistant-for-android/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>A transparent breakdown of what an offline Android assistant handles locally without data—and when cloud AI is still required.</description>
+  </item>
+  <item>
+    <title>Auto-Scroll Reels and Short Videos on Android by Voice</title>
+    <link>https://www.earthvasi.com/blog/auto-scroll-reels-on-android-by-voice/</link>
+    <guid>https://www.earthvasi.com/blog/auto-scroll-reels-on-android-by-voice/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Scroll short videos, like clips, and skip music tracks hands-free on Android using voice commands and optional Accessibility controls.</description>
+  </item>
+  <item>
+    <title>Android Accessibility Permission Explained: Is It Safe?</title>
+    <link>https://www.earthvasi.com/blog/android-accessibility-permission-explained/</link>
+    <guid>https://www.earthvasi.com/blog/android-accessibility-permission-explained/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Learn what Android Accessibility permission allows an assistant to do, why Android warns you, and how to review or disable it anytime.</description>
+  </item>
+  <item>
+    <title>How to Clean a Slow Windows PC: 8 Safe Steps</title>
+    <link>https://www.earthvasi.com/blog/how-to-clean-a-slow-windows-pc/</link>
+    <guid>https://www.earthvasi.com/blog/how-to-clean-a-slow-windows-pc/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Speed up a sluggish Windows 10 or Windows 11 PC safely without risky registry cleaners: temp files, startup apps, storage, updates, and diagnostics.</description>
+  </item>
+  <item>
+    <title>AI Tutor for Students: How to Study Smarter and Faster</title>
+    <link>https://www.earthvasi.com/blog/ai-tutor-for-students/</link>
+    <guid>https://www.earthvasi.com/blog/ai-tutor-for-students/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Use an AI tutor effectively for concept breakdowns, active recall quizzes, essay feedback, and language practice without hurting real learning.</description>
+  </item>
+  <item>
+    <title>Free vs Premium AI Assistant: What You Get and When to Upgrade</title>
+    <link>https://www.earthvasi.com/blog/free-vs-premium-ai-assistant/</link>
+    <guid>https://www.earthvasi.com/blog/free-vs-premium-ai-assistant/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>An honest comparison of EarthVasi Free (offline-first) and Premium ($4.99/mo or $39/yr)—features, daily quotas, and who should stay Free.</description>
+  </item>
+  <item>
+    <title>AI Assistant Privacy Checklist: 8 Questions Before You Install</title>
+    <link>https://www.earthvasi.com/blog/ai-assistant-privacy-checklist/</link>
+    <guid>https://www.earthvasi.com/blog/ai-assistant-privacy-checklist/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Eight practical privacy checks before installing any AI assistant app: permissions, local vs cloud storage, accounts, payments, and data deletion.</description>
+  </item>
+</channel>
+</rss>

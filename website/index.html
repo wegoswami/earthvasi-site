@@ -1,54 +1,326 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EarthVasi – AI Assistant for PC & Android (Hindi, English)</title><meta name="description" content="Made in India. A friendly animated AI assistant that talks in Hindi, English and Hinglish, works offline, and can operate your phone and PC apps. Free to start."><link rel="canonical" href="https://www.earthvasi.com/"><link rel="alternate" type="application/rss+xml" title="Blog" href="/feed.xml"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#1d6b57"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta property="og:title" content="EarthVasi – AI Assistant for PC & Android (Hindi, English)"><meta property="og:description" content="Made in India. A friendly animated AI assistant that talks in Hindi, English and Hinglish, works offline, and can operate your phone and PC apps. Free to start."><meta property="og:type" content="website"><meta property="og:url" content="https://www.earthvasi.com/"><meta property="og:site_name" content="EarthVasi"><meta property="og:image" content="https://www.earthvasi.com/og.png"><meta property="og:locale" content="en_IN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="EarthVasi – AI Assistant for PC & Android (Hindi, English)"><meta name="twitter:description" content="Made in India. A friendly animated AI assistant that talks in Hindi, English and Hinglish, works offline, and can operate your phone and PC apps. Free to start."><meta name="twitter:image" content="https://www.earthvasi.com/og.png"><link rel="alternate" hreflang="hi" href="https://www.earthvasi.com/hi.html"><link rel="alternate" hreflang="en" href="https://www.earthvasi.com/"><link rel="alternate" hreflang="x-default" href="https://www.earthvasi.com/"><style>:root{--bg:#fbfaf6;--c:#fff;--t:#17201c;--m:#56625c;--a:#1d6b57;--a2:#e8912d;--b:#e2e6de;--soft:#eef4ef;--on:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1512;--c:#17201b;--t:#eaf0ec;--m:#9aa8a0;--a:#52c7a5;--a2:#f2a94e;--b:#26332c;--soft:#141d18;--on:#0b1511}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--t);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
-a{color:var(--a)}img,svg{max-width:100%;height:auto}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--b)}
-header.top .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--t);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
-.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--a),var(--a2));display:inline-block}
-nav.m{display:flex;gap:16px;flex-wrap:wrap;align-items:center}nav.m a{color:var(--m);text-decoration:none;font-size:15px}nav.m a:hover{color:var(--t)}nav.m a.btn{color:var(--on)}
-.btn{display:inline-block;background:var(--a);color:var(--on);padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700;margin:4px 8px 4px 0;border:2px solid var(--a)}
-.btn.alt{background:transparent;color:var(--a)}.btn.sm{padding:8px 14px;font-size:14px;margin:0}.btn.off{opacity:.55;pointer-events:none}
-main.prose{max-width:820px;margin:0 auto;padding:30px 20px 60px}
-h1{font-size:clamp(30px,5.2vw,48px);line-height:1.1;letter-spacing:-.025em;margin:.2em 0 .3em}h2{font-size:clamp(23px,3.4vw,32px);line-height:1.2;letter-spacing:-.015em;margin:1.4em 0 .4em}h3{font-size:18px;margin:1.1em 0 .2em}
-.lead{font-size:clamp(18px,2.2vw,21px);color:var(--m)}.eyebrow{color:var(--a);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.hero{padding:44px 0 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-.cast{position:relative;height:340px}.cast img{position:absolute;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.18))}
-.cast img:nth-child(1){width:46%;left:0;bottom:0;z-index:2}.cast img:nth-child(2){width:42%;right:0;bottom:14px;z-index:1}.cast img:nth-child(3){width:30%;left:34%;top:0;z-index:3}
-section.s{padding:34px 0}section.alt{background:var(--soft);border-block:1px solid var(--b)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0}
-.card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:20px;min-width:0}.card h3{margin-top:0}.card p{margin:.3em 0 0;color:var(--m)}
-.price{font-size:34px;font-weight:800}.price small{font-size:15px;font-weight:400;color:var(--m)}.pop{border:2px solid var(--a)}
-.steps{counter-reset:s;display:grid;gap:12px;padding:0;list-style:none}.steps li{counter-increment:s;background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px 16px 14px 54px;position:relative}
-.steps li:before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--a);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:14px}
-.note{background:var(--soft);border-left:4px solid var(--a2);padding:12px 16px;border-radius:8px}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--b);padding:9px 8px;text-align:left}th{font-size:14px;color:var(--m)}.tw{overflow-x:auto}
-details{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700}details p{margin:.6em 0 0;color:var(--m)}
-.crumbs{font-size:14px;color:var(--m);padding-top:18px}.crumbs a{color:var(--m)}
-.meta{font-size:14px;color:var(--m)}.tldr{border-left:4px solid var(--a,#6c5ce7);margin:18px 0}.card .tag{margin:0 0 6px}
-.ctaband{background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 60%,var(--a2)));color:var(--on);border-radius:20px;padding:34px 26px;text-align:center;margin:30px 0}.ctaband h2{margin-top:0}.ctaband .btn{background:var(--on);color:var(--a);border-color:var(--on)}.ctaband .btn.alt{background:transparent;color:var(--on)}
-footer.f{border-top:1px solid var(--b);color:var(--m);font-size:14px;padding:30px 0;margin-top:30px}footer.f .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px}footer.f a{color:var(--m);display:block;padding:2px 0;text-decoration:none}footer.f a:hover{color:var(--t)}footer.f h4{color:var(--t);margin:0 0 6px;font-size:14px}
-.tag{display:inline-block;background:var(--soft);border:1px solid var(--b);border-radius:99px;padding:2px 10px;font-size:13px;color:var(--m);margin:2px 4px 2px 0}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:26px}.cast{height:260px}nav.m{gap:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EarthVasi","url":"https://www.earthvasi.com/","logo":"https://www.earthvasi.com/favicon.svg","email":"support@earthvasi.com","sameAs":["https://github.com/wegoswami"],"founder":{"@type":"Person","name":"Suraj Kumar"},"address":{"@type":"PostalAddress","addressLocality":"Gaya","addressRegion":"Bihar","addressCountry":"IN"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"EarthVasi","url":"https://www.earthvasi.com/","inLanguage":["en","hi"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EarthVasi","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Android","description":"A personal AI assistant with an animated character for PC and Android. Works offline and online, speaks Hindi, English and Hinglish, and can operate your apps.","offers":[{"@type":"Offer","price":"0","priceCurrency":"INR","name":"Free"},{"@type":"Offer","price":"399","priceCurrency":"INR","name":"Premium Monthly"},{"@type":"Offer","price":"2999","priceCurrency":"INR","name":"Premium Yearly"}],"author":{"@type":"Organization","name":"EarthVasi"},"inLanguage":["en","hi"]}</script><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-54XXCND9');</script></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54XXCND9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><header class="top"><div class="wrap"><a class="logo" href="/"><i></i>EarthVasi</a><nav class="m"><a href="/features.html">Features</a><a href="/pricing.html">Pricing</a><a href="/blog/">Blog</a><a href="/faq.html">FAQ</a><a href="/hi.html">हिंदी</a><a class="btn sm" href="/download.html">Download</a></nav></div></header><div class="wrap"><div class="hero"><div><span class="eyebrow">Made in India · Hindi · English · Hinglish</span>
-<h1>The AI assistant that actually does things for you</h1>
-<p class="lead">EarthVasi is a friendly animated character on your PC and phone. Talk to it like a person: it sets reminders, keeps your notes and expenses, cleans your PC, and with Premium it chats, reads the news and can open apps, scroll and search for you.</p>
-<p><a class="btn" href="/download.html">Download free</a><a class="btn alt" href="/features.html">See what it can do</a></p>
-<p><span class="tag">Works offline</span><span class="tag">No account needed</span><span class="tag">Windows &amp; Android</span><span class="tag">35 characters</span></p></div>
-<div class="cast" aria-hidden="true"><img src="/img/sakura-happy.svg" alt="" width="260" height="300" loading="eager"><img src="/img/aarav-neutral.svg" alt="" width="240" height="290"><img src="/img/mochi-happy.svg" alt="" width="190" height="190"></div></div></div>
-<section class="s alt"><div class="wrap"><h2 style="margin-top:0">What you can say to it</h2><div class="grid">
-<div class="card"><h3>“Kal subah 7 baje yaad dilana”</h3><p>Reminders, notes and expenses in Hindi, English or Hinglish. Works offline.</p></div>
-<div class="card"><h3>“Agla gaana”</h3><p>Change songs, pause, scroll reels or like a video on Android, and control media on PC.</p></div>
-<div class="card"><h3>“Be short and formal”</h3><p>Tell it how to talk. It adapts its tone and reply length to you.</p></div>
-<div class="card"><h3>“Jab main good morning bolu…”</h3><p>Teach it your own routines and daily jobs, and it follows them.</p></div>
-<div class="card"><h3>“Clean my PC”</h3><p>One-word cleaner, health check and self-repair on Windows.</p></div>
-<div class="card"><h3>“Latest news” (Premium)</h3><p>Smart AI chat, live news, a language tutor and message drafts in your style.</p></div></div></div></section>
-<section class="s"><div class="wrap"><h2 style="margin-top:0">Built to be private and light</h2><div class="grid">
-<div class="card"><h3>📴 Offline first</h3><p>Everyday features run on your device. You do not need to sign up or paste any AI key.</p></div>
-<div class="card"><h3>🔒 Your data stays with you</h3><p>Memory, notes and settings live on your device. See the <a href="/privacy.html">Privacy Policy</a>.</p></div>
-<div class="card"><h3>🎭 Characters with life</h3><p>35 characters that show what they are doing: searching, thinking, listening, celebrating.</p></div>
-<div class="card"><h3>🇮🇳 Made in Gaya, Bihar</h3><p>Built by one developer in India, for people who talk in Hindi and Hinglish.</p></div></div></div></section>
-<section class="s alt"><div class="wrap"><h2 style="margin-top:0">Plans</h2><div class="grid">
-<div class="card"><h3>Free</h3><div class="price">₹0</div><ul><li>Everyday features, fully offline on your phone / PC</li><li>35 characters, Hindi / English / Hinglish</li><li>Reminders, notes, expenses, backup</li><li>Adapts to you: set its tone and reply length, teach it your own routines and daily jobs</li><li>PC cleaner &amp; health check</li><li>No account, no setup</li></ul></div>
-<div class="card pop"><h3>Premium</h3><div class="price">₹399 <small>/ month</small></div><p style="margin:0;color:var(--m)">or ₹2999 / year</p><ul><li>Everything in Free</li><li>Smart AI chat &ndash; nothing to set up, no keys or accounts to paste</li><li>Live news, language tutor, screen control, natural voice, call recording</li><li>Writes message drafts in your style (you press send)</li><li>Fair daily use: 40 chats, 10 screen-agent steps, 5 news, 20 voice replies; resets every day</li></ul><p><a class="btn" href="https://api.earthvasi.com/buy?plan=premium_monthly" rel="nofollow">Buy monthly</a><a class="btn alt" href="https://api.earthvasi.com/buy?plan=premium_yearly" rel="nofollow">Buy yearly</a></p></div></div><p><a href="/pricing.html">Full pricing details →</a></p></div></section>
-<section class="s"><div class="wrap"><h2 style="margin-top:0">Questions people ask</h2><details><summary>Is EarthVasi free?</summary><p>Yes. The Free plan costs nothing and works offline: reminders, notes, expenses, the PC cleaner, routines and all 35 characters. Premium (₹399/month or ₹2999/year) adds our smart AI chat, live news, language tutor, screen control, natural voice and call recording.</p></details><details><summary>Does it work without internet?</summary><p>Everyday features run on your device without internet. Smart AI chat, live news and natural voice need internet and are part of Premium. Voice input uses your phone's or PC's own speech recognition, which on some devices may use the network.</p></details><details><summary>Which languages does it speak?</summary><p>Hindi, English and Hinglish (Hindi written in English letters). You can switch the language of replies any time.</p></details><details><summary>Is my data private?</summary><p>Your memory, notes, reminders and settings stay on your device. Premium AI requests go through our server to the AI provider only to get a reply; we do not keep your chats. Read the full <a href="/privacy.html">Privacy Policy</a>.</p></details><details><summary>How do I install the Android app?</summary><p>Download the APK from the <a href="/download.html">download page</a>, open it, and allow “install from this source” when Android asks. If you already have an older version signed differently, uninstall it first. Full steps are on the download page.</p></details><details><summary>Windows says “unknown publisher”. Is it safe?</summary><p>New apps without a paid code-signing certificate show a SmartScreen warning. Only download from this website. Choose “More info” then “Run anyway” if you trust the source.</p></details><details><summary>Is it on the Google Play Store?</summary><p>Not yet. For now you download it directly from this website. We will announce other stores on this site.</p></details><details><summary>Can I use one Premium key on many devices?</summary><p>One key works on up to 3 of your devices.</p></details><details><summary>Does it record calls?</summary><p>Call recording is an optional Premium feature that you switch on yourself. Laws on recording calls differ by place, so tell the other person and follow the rules where you live.</p></details><details><summary>What is your refund policy?</summary><p>Purchases are final because the Free plan lets you try the app first. If you were charged twice, charged without getting a key, or have a similar payment error, we fix it. See the <a href="/refund.html">Refund &amp; Cancellation Policy</a>.</p></details><details><summary>Who makes EarthVasi?</summary><p>EarthVasi is made by Suraj Kumar in Gaya, Bihar, India. Write to <a href="mailto:support@earthvasi.com">support@earthvasi.com</a>.</p></details><p><a href="/faq.html">More answers →</a></p><div class="ctaband"><h2>Try EarthVasi free</h2><p>No account, no setup. Say hello in Hindi, English or Hinglish.</p><a class="btn" href="/download.html">Download free</a><a class="btn alt" href="/pricing.html">See plans</a></div></div></section><footer class="f"><div class="wrap"><div class="cols"><div><h4>EarthVasi</h4><p>A personal AI assistant for PC and Android. Made in Gaya, Bihar, India.</p></div><div><h4>Product</h4><a href="/features.html">Features</a><a href="/download.html">Download</a><a href="/pricing.html">Pricing</a><a href="/faq.html">FAQ</a></div><div><h4>Learn</h4><a href="/about.html">About</a><a href="/blog/">Blog</a><a href="/hi.html">हिंदी में जानकारी</a></div><div><h4>Legal</h4><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/refund.html">Refund Policy</a><a href="/shipping.html">Digital Delivery</a><a href="/contact.html">Contact</a></div></div><p style="margin-top:20px">© 2026 Suraj Kumar · EarthVasi</p></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EarthVasi – Offline Personal AI Assistant for PC &amp; Android</title>
+<meta name="description" content="Meet EarthVasi: an animated AI companion for Windows and Android. Manage reminders, expenses, routines, and PC cleanup offline—plus cloud AI and screen control.">
+<link rel="canonical" href="https://www.earthvasi.com/">
+<link rel="alternate" type="application/rss+xml" title="EarthVasi Blog RSS" href="/feed.xml">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:title" content="EarthVasi – Offline Personal AI Assistant for PC &amp; Android">
+<meta property="og:description" content="Meet EarthVasi: an animated AI companion for Windows and Android. Manage reminders, expenses, routines, and PC cleanup offline—plus cloud AI and screen control.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.earthvasi.com/">
+<meta property="og:site_name" content="EarthVasi">
+<meta property="og:image" content="https://www.earthvasi.com/og.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="EarthVasi personal AI assistant interface for Windows and Android">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EarthVasi – Offline Personal AI Assistant for PC &amp; Android">
+<meta name="twitter:description" content="Meet EarthVasi: an animated AI companion for Windows and Android. Manage reminders, expenses, routines, and PC cleanup offline—plus cloud AI and screen control.">
+<meta name="twitter:image" content="https://www.earthvasi.com/og.jpg">
+<script>(function(){try{var t=localStorage.getItem('ev_theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EarthVasi","url":"https://www.earthvasi.com/","logo":"https://www.earthvasi.com/favicon.svg","email":"support@earthvasi.com","sameAs":["https://github.com/wegoswami"],"founder":{"@type":"Person","name":"Suraj Kumar"},"address":{"@type":"PostalAddress","addressLocality":"Gaya","addressRegion":"Bihar","addressCountry":"IN"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"EarthVasi","url":"https://www.earthvasi.com/","inLanguage":"en","potentialAction":{"@type":"SearchAction","target":"https://www.earthvasi.com/blog/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EarthVasi","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Android 8.0+","description":"A lightweight personal AI assistant with an animated companion for Windows and Android. Works offline for reminders, notes, expense tracking, and PC cleanup, with optional cloud AI chat and screen control.","softwareVersion":"2026","featureList":["Offline voice and text reminders","Local notes and daily expense tracking","Custom user-taught voice routines","Windows PC temporary file cleaner and health check","Android media playback and hands-free reel scrolling","35 animated companion characters","Optional cloud AI chat, live news, AI tutor, and cross-app screen control"],"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free Offline Plan","availability":"https://schema.org/InStock"},{"@type":"Offer","price":"4.99","priceCurrency":"USD","name":"Premium Monthly (Global)","availability":"https://schema.org/InStock"},{"@type":"Offer","price":"39","priceCurrency":"USD","name":"Premium Yearly (Global)","availability":"https://schema.org/InStock"},{"@type":"Offer","price":"399","priceCurrency":"INR","name":"Premium Monthly (INR)","availability":"https://schema.org/InStock"},{"@type":"Offer","price":"2999","priceCurrency":"INR","name":"Premium Yearly (INR)","availability":"https://schema.org/InStock"}],"author":{"@type":"Organization","name":"EarthVasi"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is EarthVasi really free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Free plan costs $0 and runs offline on your hardware: reminders, notes, daily expense tracking, custom routines, Windows PC cleanup, and all 35 animated characters. Premium ($4.99/month or $39/year; ₹399/month or ₹2999/year) adds cloud AI chat, live news, AI tutor, screen control, and natural voice."}},{"@type":"Question","name":"Does it work without an internet connection?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everyday utilities—reminders, notes, expenses, routines, media controls, and PC cleanup—execute locally without internet. Cloud AI chat, live news, and natural neural voices are part of Premium and require connectivity."}},{"@type":"Question","name":"Do I need to create an account or paste OpenAI/Gemini API keys?","acceptedAnswer":{"@type":"Answer","text":"No. The Free edition requires zero sign-up. Premium provides managed AI access with zero third-party API keys to configure."}},{"@type":"Question","name":"How is my personal data kept private?","acceptedAnswer":{"@type":"Answer","text":"Your memory, notes, reminders, expenses, and settings stay stored locally on your device. When you use Premium cloud features, only the prompt (or active screen context you request) is sent over HTTPS to generate a reply, without storing your chat logs. Read the full Privacy Policy for details."}},{"@type":"Question","name":"How do I install EarthVasi on Android?","acceptedAnswer":{"@type":"Answer","text":"Download the APK from the Download page, open it on Android 8.0 or newer, and approve \"Install from this source\" when prompted. Optional Accessibility access is only needed if you want hands-free scrolling or cross-app screen actions."}},{"@type":"Question","name":"Windows Defender SmartScreen shows \"unknown publisher.\" Is it safe?","acceptedAnswer":{"@type":"Answer","text":"Newly released desktop installers without a paid EV code-signing certificate trigger SmartScreen warnings. Always download exclusively from earthvasi.com, then select \"More info\" followed by \"Run anyway.\""}}]}</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-54XXCND9');</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54XXCND9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>EarthVasi</span></a>
+    <nav class="top-nav" aria-label="Main navigation"><a href="/features.html">Features</a><a href="/characters.html">Characters</a><a href="/pricing.html">Pricing</a><a href="/blog/">Blog</a><a href="/faq.html">FAQ</a></nav>
+    <div class="top-cta">
+      <a class="btn btn-primary btn-sm" href="/download.html">Download Free</a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-drawer" data-mobile-drawer><a href="/features.html">Features</a><a href="/characters.html">Characters</a><a href="/pricing.html">Pricing</a><a href="/blog/">Blog</a><a href="/faq.html">FAQ</a><a href="/download.html">Download Free</a></div>
+</header><main>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="kicker">Windows 10/11 &middot; Android 8.0+ &middot; Offline-First</span>
+      <h1>The personal AI assistant that works offline and acts on your apps</h1>
+      <p class="lead">EarthVasi is a lightweight animated companion for your Windows PC and Android phone. Capture reminders, expenses, and routines offline for free—or unlock cloud AI chat, live news, and cross-app screen control.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/download.html">Download Free</a>
+        <a class="btn btn-secondary" href="/features.html">Explore Features</a>
+      </div>
+      <div class="meta-line">
+        <span>Zero account required</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>35 characters</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>On-device privacy</span>
+      </div>
+    </div>
+    <div class="hero-stage" aria-label="Interactive companion preview">
+      <div class="stage-top">
+        <span style="font-weight:600;font-size:0.9rem">Live Companion Stage</span>
+        <div class="segmented" role="group" aria-label="Character mood">
+          <button type="button" data-mood-toggle="happy" aria-pressed="true">Happy</button>
+          <button type="button" data-mood-toggle="neutral" aria-pressed="false">Focused</button>
+        </div>
+      </div>
+      <div class="stage-characters">
+        <img data-stage-char="aarav" src="/img/aarav-happy.svg" alt="Aarav desktop companion" width="160" height="200">
+        <img data-stage-char="sakura" src="/img/sakura-happy.svg" alt="Sakura desktop companion" class="is-center" width="180" height="220">
+        <img data-stage-char="mochi" src="/img/mochi-happy.svg" alt="Mochi desktop companion" width="140" height="140">
+      </div>
+      <div class="stage-bubble">
+        <strong data-stage-cmd>"Remind me tomorrow at 7 AM to take vitamins"</strong>
+        <span data-stage-reply>Saved locally to your device schedule. Works offline with zero account setup.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="kpi-strip">
+    <div class="kpi-item">
+      <div class="kpi-val">0</div>
+      <div class="kpi-label">Accounts or API keys needed</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-val">35</div>
+      <div class="kpi-label">Animated companion characters</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-val">3</div>
+      <div class="kpi-label">Devices per Premium license</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-val">100%</div>
+      <div class="kpi-label">Local storage for notes &amp; memory</div>
+    </div>
+  </div>
+</div>
+
+<section class="s alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Interactive Command Explorer</span>
+        <h2>Say what you need in plain English</h2>
+      </div>
+      <div class="segmented" role="group" aria-label="Filter voice commands">
+        <button type="button" data-cmd-tab="all" aria-pressed="true">All</button>
+        <button type="button" data-cmd-tab="productivity" aria-pressed="false">Productivity</button>
+        <button type="button" data-cmd-tab="system" aria-pressed="false">PC &amp; Media</button>
+        <button type="button" data-cmd-tab="ai" aria-pressed="false">Routines &amp; AI</button>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card interactive" data-cmd-cat="productivity" data-preview-cmd="Remind me tomorrow at 7 AM to take vitamins" data-preview-reply="Reminder stored locally for 7:00 AM tomorrow. Triggers offline.">
+        <span class="card-num">OFFLINE REMINDERS</span>
+        <h3>Hands-free scheduling</h3>
+        <p>Create one-time or recurring alerts in one natural sentence without opening a calendar app.</p>
+        <div class="cmd-phrase"><span>"Remind me tomorrow at 7 AM..."</span><button type="button" class="copy-btn" data-copy="Remind me tomorrow at 7 AM to take vitamins">Copy</button></div>
+      </div>
+      <div class="card interactive" data-cmd-cat="productivity" data-preview-cmd="Log $6 for coffee" data-preview-reply="Added $6.00 (Coffee) to today's local expense ledger.">
+        <span class="card-num">EXPENSE TRACKER</span>
+        <h3>Three-second spending logs</h3>
+        <p>Track coffee, transit, and grocery spending by voice and ask for daily or monthly totals anytime.</p>
+        <div class="cmd-phrase"><span>"Log $6 for coffee"</span><button type="button" class="copy-btn" data-copy="Log $6 for coffee">Copy</button></div>
+      </div>
+      <div class="card interactive" data-cmd-cat="system" data-preview-cmd="Clean my PC" data-preview-reply="Removed safe temporary Windows caches and verified system health.">
+        <span class="card-num">WINDOWS UTILITIES</span>
+        <h3>One-command PC cleanup</h3>
+        <p>Clear safe Windows temporary files, check system health, and launch apps without hunting menus.</p>
+        <div class="cmd-phrase"><span>"Clean my PC"</span><button type="button" class="copy-btn" data-copy="Clean my PC">Copy</button></div>
+      </div>
+      <div class="card interactive" data-cmd-cat="system" data-preview-cmd="Scroll next reel" data-preview-reply="Swiped to next short video using optional Android Accessibility gesture.">
+        <span class="card-num">ANDROID GESTURES</span>
+        <h3>Media &amp; hands-free reels</h3>
+        <p>Skip music tracks, pause audio, or auto-scroll short videos while cooking or resting your hands.</p>
+        <div class="cmd-phrase"><span>"Scroll next reel"</span><button type="button" class="copy-btn" data-copy="Scroll next reel">Copy</button></div>
+      </div>
+      <div class="card interactive" data-cmd-cat="ai" data-preview-cmd="When I say good morning, read my reminders" data-preview-reply="Custom routine saved. Saying 'Good morning' now triggers your briefing.">
+        <span class="card-num">CUSTOM ROUTINES</span>
+        <h3>Teachable workflows &amp; tone</h3>
+        <p>Customize reply length, switch between concise or conversational tone, and chain daily routines.</p>
+        <div class="cmd-phrase"><span>"Keep replies short and formal"</span><button type="button" class="copy-btn" data-copy="Keep replies short and formal">Copy</button></div>
+      </div>
+      <div class="card interactive" data-cmd-cat="ai" data-preview-cmd="Quiz me on cellular biology" data-preview-reply="Starting active recall session: Question 1 of 5 ready in Tutor Mode.">
+        <span class="card-num">PREMIUM AI &amp; AGENT</span>
+        <h3>Cloud chat, news &amp; screen agent</h3>
+        <p>Get live news briefings, practice with an AI tutor, draft messages, and automate screen tasks.</p>
+        <div class="cmd-phrase"><span>"Read today's top tech news"</span><button type="button" class="copy-btn" data-copy="Read today's top tech news">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Architecture &amp; Design</span>
+        <h2>Built for speed, clarity, and user control</h2>
+      </div>
+      <a href="/features.html">See all capabilities &rarr;</a>
+    </div>
+    <div class="bento">
+      <div class="card span-2">
+        <span class="card-num">01. OFFLINE-FIRST ENGINE</span>
+        <h3>Core productivity runs locally on your hardware</h3>
+        <p>Reminders, notes, spending logs, routines, and Windows cleanup execute directly on your CPU without waiting for remote cloud round-trips or burning mobile data.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">02. PRIVATE MEMORY</span>
+        <h3>Your data stays on your device</h3>
+        <p>Notes, personal preferences, and backups remain stored locally. Cloud Premium requests pass through HTTPS solely to generate an answer without retaining chat logs.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">03. VISUAL TRANSPARENCY</span>
+        <h3>35 expressive companions</h3>
+        <p>Characters visually show when the assistant is listening, thinking, searching, or done—making automated actions easy to follow and interrupt anytime.</p>
+      </div>
+      <div class="card span-2">
+        <span class="card-num">04. CROSS-DEVICE WORKSPACE</span>
+        <h3>Seamless desktop and mobile companion experience</h3>
+        <div class="media-frame" style="margin-top:16px">
+          <img src="/og.jpg" alt="EarthVasi desktop and mobile companion interface overview" width="1280" height="720" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Transparent Pricing</span>
+        <h2>Start free offline. Upgrade only when you want cloud AI.</h2>
+      </div>
+      <a href="/pricing.html">Full plan comparison &rarr;</a>
+    </div>
+    <div class="search-bar" style="justify-content:space-between">
+  <div class="segmented" role="group" aria-label="Billing interval">
+    <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+    <button type="button" data-billing="yearly" aria-pressed="false">Yearly (Save 35%+)</button>
+  </div>
+  <div class="segmented" role="group" aria-label="Display currency">
+    <button type="button" data-currency="usd" aria-pressed="true">USD ($)</button>
+    <button type="button" data-currency="inr" aria-pressed="false">INR (₹)</button>
+  </div>
+</div>
+<div class="grid">
+  <div class="card">
+    <span class="card-num">01. LOCAL EDITION</span>
+    <h3>Free Forever</h3>
+    <div class="price">$0 <small>/ forever</small></div>
+    <p>Everything needed for daily desktop and mobile organization—runs offline on your device.</p>
+    <ul class="check-list">
+      <li>Offline reminders, notes, and expense tracking with local backup</li>
+      <li>35 animated companion characters with adaptive reply tone</li>
+      <li>Custom user-taught voice routines and morning briefings</li>
+      <li>Windows PC temporary file cleaner and system health check</li>
+      <li>Android media playback and hands-free reel scroll controls</li>
+      <li>Zero account sign-up and zero external API keys</li>
+    </ul>
+    <div class="btn-row" style="margin-bottom:0">
+      <a class="btn btn-secondary" href="/download.html">Download Free</a>
+    </div>
+  </div>
+  <div class="card pop">
+    <span class="card-num">02. CLOUD + AUTOMATION</span>
+    <h3>Premium</h3>
+    <div class="price"><span data-price-premium>$4.99</span> <small data-price-unit>/ month</small></div>
+    <p data-price-note>Billed at international card checkout · Or $39 / year (save 35%)</p>
+    <ul class="check-list">
+      <li>Everything included in the Free offline edition</li>
+      <li>Managed cloud AI chat—no external API keys or configuration</li>
+      <li>Live global news summaries and interactive AI study tutor</li>
+      <li>Cross-app screen control on Windows and Android</li>
+      <li>Natural male/female neural voice and tone-matched message drafts</li>
+      <li>Fair daily reset: 40 AI chats, 10 screen steps, 5 news, 20 voice replies</li>
+    </ul>
+    <div class="btn-row" style="margin-bottom:0">
+      <a class="btn btn-primary" data-buy-monthly href="https://api.earthvasi.com/buy?plan=premium_monthly" rel="nofollow">Get Monthly</a>
+      <a class="btn btn-secondary" data-buy-yearly href="https://api.earthvasi.com/buy?plan=premium_yearly" rel="nofollow">Get Yearly</a>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Common Questions</span>
+        <h2>Straight answers before you install</h2>
+      </div>
+      <a href="/faq.html">Browse all FAQs &rarr;</a>
+    </div>
+    <details data-faq-item><summary>Is EarthVasi really free to use?</summary><p>Yes. The Free plan costs $0 and runs offline on your hardware: reminders, notes, daily expense tracking, custom routines, Windows PC cleanup, and all 35 animated characters. Premium ($4.99/month or $39/year; ₹399/month or ₹2999/year) adds cloud AI chat, live news, AI tutor, screen control, and natural voice.</p></details>
+<details data-faq-item><summary>Does it work without an internet connection?</summary><p>Yes. Everyday utilities—reminders, notes, expenses, routines, media controls, and PC cleanup—execute locally without internet. Cloud AI chat, live news, and natural neural voices are part of Premium and require connectivity.</p></details>
+<details data-faq-item><summary>Do I need to create an account or paste OpenAI/Gemini API keys?</summary><p>No. The Free edition requires zero sign-up. Premium provides managed AI access with zero third-party API keys to configure.</p></details>
+<details data-faq-item><summary>How is my personal data kept private?</summary><p>Your memory, notes, reminders, expenses, and settings stay stored locally on your device. When you use Premium cloud features, only the prompt (or active screen context you request) is sent over HTTPS to generate a reply, without storing your chat logs. Read the full Privacy Policy for details.</p></details>
+<details data-faq-item><summary>How do I install EarthVasi on Android?</summary><p>Download the APK from the Download page, open it on Android 8.0 or newer, and approve "Install from this source" when prompted. Optional Accessibility access is only needed if you want hands-free scrolling or cross-app screen actions.</p></details>
+<details data-faq-item><summary>Windows Defender SmartScreen shows "unknown publisher." Is it safe?</summary><p>Newly released desktop installers without a paid EV code-signing certificate trigger SmartScreen warnings. Always download exclusively from earthvasi.com, then select "More info" followed by "Run anyway."</p></details>
+    <div class="ctaband">
+  <h2>Try EarthVasi free today</h2>
+  <p class="lead" style="margin:0 auto">Zero accounts, zero API keys to paste. Start with offline voice tools on Windows and Android.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="/download.html">Download Free</a>
+    <a class="btn btn-secondary" href="/pricing.html">Compare Plans</a>
+  </div>
+</div>
+  </div>
+</section></main><footer class="f">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>EarthVasi</h4>
+        <p>Offline-first personal AI assistant and animated desktop companion for Windows and Android.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="/features.html">Features</a>
+        <a href="/characters.html">Characters</a>
+        <a href="/download.html">Download</a>
+        <a href="/pricing.html">Pricing</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="/blog/">Blog &amp; Guides</a>
+        <a href="/blog/voice-commands-list/">Voice Commands</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/about.html">About</a>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/refund.html">Refund Policy</a>
+        <a href="/shipping.html">Digital Delivery</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EarthVasi &middot; Suraj Kumar</span>
+      <div class="segmented" role="group" aria-label="Color theme">
+        <button type="button" data-theme-set="system" aria-pressed="true">System</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

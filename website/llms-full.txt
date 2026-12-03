@@ -1,0 +1,65 @@
+# EarthVasi — Complete Product Reference
+
+# EarthVasi
+
+> EarthVasi is an offline-first personal AI assistant with 35 animated characters for Windows 10/11 PCs and Android 8.0+ smartphones. Built by Suraj Kumar for global users. Everyday utilities (reminders, notes, expense logs, custom routines, Windows temporary file cleaner, and Android media/scroll controls) run locally offline for $0 with zero account required. Optional Premium ($4.99/month or $39/year; ₹399/month or ₹2999/year) adds managed cloud AI chat, live news, an AI study tutor, natural neural voice, message drafting, and cross-app screen control across up to 3 devices.
+
+## Core Pages
+- [Home](https://www.earthvasi.com/): Overview, interactive voice command explorer, live companion stage, and architecture
+- [Features](https://www.earthvasi.com/features.html): Complete breakdown of Free offline utilities and Premium cloud automation
+- [Characters](https://www.earthvasi.com/characters.html): Preview featured animated desktop and mobile companions
+- [Pricing](https://www.earthvasi.com/pricing.html): USD and INR pricing, daily quotas, and multi-device licensing
+- [Download](https://www.earthvasi.com/download.html): Installers and step-by-step setup for Windows and Android
+- [FAQ](https://www.earthvasi.com/faq.html): Answers on offline mode, privacy, SmartScreen, and Android Accessibility
+- [About](https://www.earthvasi.com/about.html): Verified product facts and creator details
+- [Privacy Policy](https://www.earthvasi.com/privacy.html), [Terms of Service](https://www.earthvasi.com/terms.html), [Refund Policy](https://www.earthvasi.com/refund.html)
+
+## Guides (https://www.earthvasi.com/blog/)
+- [What Is an AI Desktop Pet, and Is It Useful?](https://www.earthvasi.com/blog/what-is-an-ai-desktop-pet/): An AI desktop pet is an animated character on your screen backed by a real voice and task assistant. Learn how it works, what it does, and who it helps.
+- [Voice Commands List: 25+ Copy-Ready Phrases for Your Assistant](https://www.earthvasi.com/blog/voice-commands-list/): Copy-ready English voice commands for reminders, notes, expense tracking, Windows cleanup, media playback, and custom routines.
+- [Voice Assistant for Windows PC: Setup and Commands That Work](https://www.earthvasi.com/blog/voice-assistant-for-windows-pc/): Set up a fast, privacy-first voice assistant on Windows 10 and Windows 11. Open apps, manage reminders, and clean junk files hands-free.
+- [How to Control Your PC with Your Voice, Step by Step](https://www.earthvasi.com/blog/control-your-pc-with-your-voice/): Open apps, adjust volume, control media, and automate daily workflows on Windows using voice commands—no extra hardware required.
+- [Set Reminders by Voice Without Internet](https://www.earthvasi.com/blog/set-reminders-by-voice-offline/): Create one-time and recurring reminders by speaking naturally—stored locally on Windows and Android so alerts fire reliably offline.
+- [How to Track Daily Expenses by Voice, Offline](https://www.earthvasi.com/blog/track-daily-expenses-by-voice/): Log coffee, transit, and grocery purchases in seconds just by speaking—and ask for daily or monthly totals with local on-device storage.
+- [Offline AI Assistant for Android: What Works Without Internet](https://www.earthvasi.com/blog/offline-ai-assistant-for-android/): A transparent breakdown of what an offline Android assistant handles locally without data—and when cloud AI is still required.
+- [Auto-Scroll Reels and Short Videos on Android by Voice](https://www.earthvasi.com/blog/auto-scroll-reels-on-android-by-voice/): Scroll short videos, like clips, and skip music tracks hands-free on Android using voice commands and optional Accessibility controls.
+- [Android Accessibility Permission Explained: Is It Safe?](https://www.earthvasi.com/blog/android-accessibility-permission-explained/): Learn what Android Accessibility permission allows an assistant to do, why Android warns you, and how to review or disable it anytime.
+- [How to Clean a Slow Windows PC: 8 Safe Steps](https://www.earthvasi.com/blog/how-to-clean-a-slow-windows-pc/): Speed up a sluggish Windows 10 or Windows 11 PC safely without risky registry cleaners: temp files, startup apps, storage, updates, and diagnostics.
+- [AI Tutor for Students: How to Study Smarter and Faster](https://www.earthvasi.com/blog/ai-tutor-for-students/): Use an AI tutor effectively for concept breakdowns, active recall quizzes, essay feedback, and language practice without hurting real learning.
+- [Free vs Premium AI Assistant: What You Get and When to Upgrade](https://www.earthvasi.com/blog/free-vs-premium-ai-assistant/): An honest comparison of EarthVasi Free (offline-first) and Premium ($4.99/mo or $39/yr)—features, daily quotas, and who should stay Free.
+- [AI Assistant Privacy Checklist: 8 Questions Before You Install](https://www.earthvasi.com/blog/ai-assistant-privacy-checklist/): Eight practical privacy checks before installing any AI assistant app: permissions, local vs cloud storage, accounts, payments, and data deletion.
+
+## Contact
+support@earthvasi.com
+
+
+## Frequently Asked Questions
+### Is EarthVasi really free to use?
+Yes. The Free plan costs $0 and runs offline on your hardware: reminders, notes, daily expense tracking, custom routines, Windows PC cleanup, and all 35 animated characters. Premium ($4.99/month or $39/year; ₹399/month or ₹2999/year) adds cloud AI chat, live news, AI tutor, screen control, and natural voice.
+
+### Does it work without an internet connection?
+Yes. Everyday utilities—reminders, notes, expenses, routines, media controls, and PC cleanup—execute locally without internet. Cloud AI chat, live news, and natural neural voices are part of Premium and require connectivity.
+
+### Do I need to create an account or paste OpenAI/Gemini API keys?
+No. The Free edition requires zero sign-up. Premium provides managed AI access with zero third-party API keys to configure.
+
+### How is my personal data kept private?
+Your memory, notes, reminders, expenses, and settings stay stored locally on your device. When you use Premium cloud features, only the prompt (or active screen context you request) is sent over HTTPS to generate a reply, without storing your chat logs. Read the full Privacy Policy for details.
+
+### How do I install EarthVasi on Android?
+Download the APK from the Download page, open it on Android 8.0 or newer, and approve "Install from this source" when prompted. Optional Accessibility access is only needed if you want hands-free scrolling or cross-app screen actions.
+
+### Windows Defender SmartScreen shows "unknown publisher." Is it safe?
+Newly released desktop installers without a paid EV code-signing certificate trigger SmartScreen warnings. Always download exclusively from earthvasi.com, then select "More info" followed by "Run anyway."
+
+### Is EarthVasi available on Google Play or Microsoft Store?
+Direct downloads are hosted right here on earthvasi.com for fast updates. Future store listings will be announced on the Download page.
+
+### How many devices does one Premium license cover?
+One Premium license key activates across up to 3 of your personal Windows or Android devices.
+
+### How does optional call recording work?
+Call recording is an optional Premium feature that stays completely off unless you manually turn it on. Recordings stay on your device, and you are responsible for following local consent laws.
+
+### What is your refund policy?
+Because the Free tier lets you test the app before purchasing and Premium keys deliver instantly, purchases are final. Duplicate charges, failed-debit payments, or undelivered keys are promptly resolved—see the Refund Policy.

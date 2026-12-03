@@ -1,1 +1,16 @@
-{"name": "EarthVasi", "short_name": "EarthVasi", "start_url": "/", "display": "browser", "background_color": "#fbfaf6", "theme_color": "#1d6b57", "icons": [{"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}
+{
+  "name": "EarthVasi",
+  "short_name": "EarthVasi",
+  "description": "Offline-first personal AI assistant and animated companion for Windows and Android.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
