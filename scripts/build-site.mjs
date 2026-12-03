@@ -1279,7 +1279,6 @@ const redirectsTxt = `/hi.html / 301
 /guides/ /blog/ 301
 /guides /blog/ 301
 /og.png /og.jpg 301
-https://earthvasi.com/* https://www.earthvasi.com/:splat 301
 `;
 fs.writeFileSync(path.join(OUT, '_redirects'), redirectsTxt, 'utf-8');
 

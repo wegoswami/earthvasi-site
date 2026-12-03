@@ -57,8 +57,8 @@ app.get(['/llms.txt', '/llms-full.txt'], (req, res) => {
   res.sendFile(path.join(WEBSITE_DIR, fname));
 });
 
-// Serve character SVGs stored under website/img/img at /img/*
-app.use('/img', express.static(path.join(WEBSITE_DIR, 'img', 'img'), {
+// Serve character SVGs directly from website/img at /img/*
+app.use('/img', express.static(path.join(WEBSITE_DIR, 'img'), {
   maxAge: '1y',
   immutable: true
 }));
