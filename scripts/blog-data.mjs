@@ -91,18 +91,18 @@ export const BLOG_POSTS = [
 <p>Most built-in desktop assistants require cloud sign-ins and struggle with quick local utilities. A dedicated Windows voice assistant lets you trigger everyday tasks directly on your machine without waiting on remote servers.</p>
 <h2 id="setup-steps">Set up in three minutes</h2>
 <ol>
-<li><strong>Install EarthVasi:</strong> Download the Windows installer from the <a href="/download.html">download page</a> and launch the app.</li>
-<li><strong>Pick your companion:</strong> Choose from 35 animated characters and select your preferred reply tone.</li>
-<li><strong>Verify your microphone:</strong> Grant microphone access and test with a simple greeting like <code>Hello</code>.</li>
+<li><strong>Install EarthVasi:</strong> Download the Windows desktop pet (<code>anime-ai-pc</code>) from the <a href="/download.html#windows">download page</a> or launch the <a href="/download.html#web">Web/PWA</a>.</li>
+<li><strong>Pick your companion:</strong> Choose from 27 desktop companions on Windows (34 on Web &amp; Android) or import your own photo pack, and select your preferred reply tone.</li>
+<li><strong>Verify your microphone:</strong> Grant microphone access and test with offline Whisper/system voice using a phrase like <code>Hello</code>.</li>
 </ol>
 <h2 id="high-value-pc-tasks">High-value tasks on Windows</h2>
 <ul>
-<li><strong>One-command maintenance:</strong> Say <code>Clean my PC</code> to clear safe temporary files or run a quick health diagnostic.</li>
-<li><strong>App launching &amp; media:</strong> Open browsers, adjust system volume, and pause or skip tracks while coding or gaming.</li>
-<li><strong>Desk reminders &amp; notes:</strong> Capture ideas instantly without Alt-Tabbing out of full-screen work.</li>
+<li><strong>One-command maintenance:</strong> Say <code>Clean my PC</code> to clear safe temporary files, run diagnostics, or check your activity journal ("what was I doing?").</li>
+<li><strong>App launching &amp; media:</strong> Open browsers, adjust system volume, take screenshots, and control tracks while coding or gaming.</li>
+<li><strong>Desk reminders &amp; notes:</strong> Capture ideas, recurring reminders, and local file searches without Alt-Tabbing out of full-screen work.</li>
 </ul>
 <h2 id="online-vs-offline">What runs offline vs. online</h2>
-<p>Everyday tasks—reminders, notes, expenses, routines, and Windows cleanup—execute locally on your PC with zero internet dependency. Open-ended AI conversation, live news summaries, natural cloud voices, and automated screen actions use the optional <a href="/pricing.html">Premium</a> cloud service.</p>
+<p>Everyday tasks—reminders, notes, expenses, routines, Windows cleanup, and optional local Ollama (<code>gemma2:2b</code>) + Whisper STT—execute locally on your PC with zero cloud APIs. Multi-Cloud AI routing (Gemini, OpenAI GPT, Anthropic Claude), live web search citations, and neural voice use the optional <a href="/pricing.html">Premium</a> cloud proxy.</p>
 <p>See also: <a href="/blog/how-to-clean-a-slow-windows-pc/">8 safe steps to speed up a slow Windows PC</a>.</p>`,
     faq: [
       { q: 'Does a Windows voice assistant work without an internet connection?', a: 'Yes for core tasks like reminders, notes, routines, and PC cleanup. Open-ended AI chat and live news require an internet connection.' },
@@ -337,34 +337,33 @@ export const BLOG_POSTS = [
   {
     slug: 'free-vs-premium-ai-assistant',
     title: 'Free vs Premium AI Assistant: What You Get and When to Upgrade',
-    description: 'An honest comparison of EarthVasi Free (offline-first) and Premium ($4.99/mo or $39/yr)—features, daily quotas, and who should stay Free.',
+    description: 'An honest comparison of EarthVasi v4.24.0 Free (100% offline core, $0) and Premium ($2.99/mo or $19.99/yr; ₹149/mo or ₹999/yr) across Web, Android, and PC.',
     category: 'Pricing',
-    date: '2026-12-02',
+    date: '2026-12-04',
     keywords: ['free vs premium ai assistant', 'offline vs cloud ai assistant', 'earthvasi pricing', 'best free personal ai assistant'],
-    tldr: 'EarthVasi Free ($0) includes offline reminders, notes, expense tracking, custom routines, Windows cleanup, and all 35 characters with no account required. Premium ($4.99/mo or $39/yr) adds cloud AI chat, live news, AI tutor, message drafts, screen control, and natural voice.',
+    tldr: 'EarthVasi Free ($0) runs 100% offline with 0 Cloud APIs: 34 Web/Android + 27 PC characters, Custom Character Importer, Companion Studio (Soundscapes, 4-4-6 Breathing, Habits, Quick Kharcha, Sky Themes, Tic-Tac-Toe), and optional on-device AI. Premium ($2.99/mo or $19.99/yr; ₹149/mo or ₹999/yr) activates Multi-Cloud AI routing (Gemini, OpenAI, Claude), Multimodal Vision/PDF Q&A, Live Web Search citations, Language Tutor, and Neural Voice.',
     body: `
-<p>You should never have to pay for basic utilities that run right on your own hardware. That is why EarthVasi separates local productivity (always free) from cloud AI compute (Premium).</p>
-<h2 id="what-is-free">What stays Free forever ($0)</h2>
+<p>You should never have to pay for basic utilities or wellness tools that run right on your own hardware. That is why EarthVasi v4.24.0 cleanly separates a 100% offline Free Core (0 Cloud APIs) from its optional server-side Multi-Cloud AI Pro proxy.</p>
+<h2 id="what-is-free">What stays Free forever ($0 / ₹0 — 0 Cloud APIs)</h2>
 <ul>
-<li>Offline reminders, notes, and daily expense tracking with local backup.</li>
-<li>Custom routines and adaptive tone preferences.</li>
-<li>Windows PC junk cleaner and health diagnostics.</li>
-<li>Android media playback and reel scroll controls.</li>
-<li>All 35 animated characters—with zero sign-up and zero API key pasting.</li>
+<li><strong>34 built-in companions (Web/Android) &amp; 27 desktop companions (Windows PC)</strong>, plus a Custom Character Importer (upload photos or multi-expression packs saved in IndexedDB).</li>
+<li><strong>Companion Studio offline suite:</strong> Web Audio Ambient Soundscapes, Guided 4-4-6 Breathing Trainer, Habit &amp; Hydration Tracker, Quick Expense (Kharcha) Tracker, 5 Sky Themes, 8 Room Decor items, and 3×3 Tic-Tac-Toe.</li>
+<li><strong>Productivity &amp; local brain:</strong> Clickable Focus HUD timer, alarms, recurring reminders, Tasks &amp; Notes, offline My Files search, JSON Backup/Restore, and Windows PC cleaner.</li>
+<li><strong>Speech &amp; optional local AI:</strong> 12 UI languages (including Arabic RTL), 16 STT locales, Hinglish support, plus optional on-device <code>Qwen2.5-0.5B</code> (WebGPU/WASM) or Windows <code>Ollama gemma2:2b</code> + Whisper.</li>
 </ul>
-<h2 id="what-premium-adds">What Premium unlocks ($4.99/mo or $39/yr)</h2>
+<h2 id="what-premium-adds">What Premium unlocks ($2.99/mo or $19.99/yr · ₹149/mo or ₹999/yr)</h2>
 <ul>
-<li>Managed cloud AI chat—no external API keys or configuration needed.</li>
-<li>Live news briefings and web-assisted answers.</li>
-<li>Interactive AI Tutor and tone-matched message drafts (you always review and send).</li>
-<li>Cross-app screen control on Windows and Android, natural neural voice, and optional call recording.</li>
-<li>Covers up to 3 personal devices per license key.</li>
+<li><strong>Multi-Cloud AI Routing:</strong> Smart switching &amp; fallback across Google Gemini, OpenAI GPT, and Anthropic Claude with zero exposed user API keys.</li>
+<li><strong>Multimodal Vision &amp; Document Q&amp;A:</strong> Drag-and-drop or <code>Ctrl+V</code> paste images, PDFs, code, CSV, and text files directly onto the stage.</li>
+<li><strong>Live Web Search &amp; URL Reader:</strong> Real-time Google Search grounding with clickable source citations inside the speech bubble and chat log.</li>
+<li><strong>Interactive Language Tutor &amp; Neural Voice:</strong> Bilingual coaching (Beginner to Advanced) plus natural neural TTS (<code>gemini-3.8-flash-lite-tts</code>).</li>
+<li><strong>Generous daily quotas:</strong> 120 chats, 60 agent/vision calls, 30 live news searches, and 60 neural TTS clips daily via an <code>EV-XXXX-XXXX-XXXX-XXXX</code> Pro Key across up to 3 devices.</li>
 </ul>
 <h2 id="should-you-upgrade">Who should upgrade?</h2>
-<p>Start with the Free plan. If your daily workflow revolves around reminders, notes, and PC utilities, Free is all you need. Upgrade to <a href="/pricing.html">Premium</a> only if you want conversational AI, live news, or automated screen tasks.</p>`,
+<p>Start with the Free plan. If you primarily want offline productivity, habits, ambient soundscapes, and PC cleanup, Free covers everything permanently. Upgrade to <a href="/pricing.html">Premium</a> whenever you want Multi-Cloud AI reasoning, PDF/Image Q&amp;A, live web citations, or neural voice.</p>`,
     faq: [
-      { q: 'Are there hidden fees or mandatory API keys in the Free plan?', a: 'None. The Free plan costs $0, requires no account, and never asks you to paste third-party API keys.' },
-      { q: 'Does a Premium license key work on multiple devices?', a: 'Yes. One Premium license key activates on up to 3 of your personal Windows or Android devices.' }
+      { q: 'Are there hidden fees or mandatory API keys in the Free plan?', a: 'None. The Free plan costs $0 / ₹0, requires zero cloud APIs or accounts, and never asks you to paste third-party API keys.' },
+      { q: 'How is Premium activated?', a: 'Premium unlocks with an EV-XXXX-XXXX-XXXX-XXXX Pro Key verified server-side across up to 3 of your Web, Android, or Windows devices.' }
     ]
   },
   {

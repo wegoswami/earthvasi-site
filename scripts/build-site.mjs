@@ -10,7 +10,7 @@ const OUT = path.join(ROOT, 'website');
 const B = JSON.parse(fs.readFileSync(path.join(ROOT, 'business.json'), 'utf-8'));
 
 const DOMAIN = B.domain.replace(/\/$/, '');
-const TODAY = '2026-12-02';
+const TODAY = '2026-12-04';
 const SITEMAP_URLS = [];
 
 function esc(str) {
@@ -64,20 +64,20 @@ const APP_LD = {
   '@type': 'SoftwareApplication',
   name: B.brand,
   applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Windows 10, Windows 11, Android 8.0+',
-  description: 'A lightweight personal AI assistant with an animated companion for Windows and Android. Works offline for reminders, notes, expense tracking, and PC cleanup, with optional cloud AI chat and screen control.',
-  softwareVersion: '2026',
+  operatingSystem: 'Web, PWA, Windows 10, Windows 11, Android 8.0+',
+  description: 'An interactive animated anime AI companion for Web/PWA, Android, and Windows PC. Runs 100% offline productivity & Companion Studio tools free with 0 Cloud APIs, plus optional Multi-Cloud AI Pro across Gemini, OpenAI, and Claude.',
+  softwareVersion: B.version || '4.24.0',
   featureList: [
-    'Offline voice and text reminders',
-    'Local notes and daily expense tracking',
-    'Custom user-taught voice routines',
-    'Windows PC temporary file cleaner and health check',
-    'Android media playback and hands-free reel scrolling',
-    '35 animated companion characters',
-    'Optional cloud AI chat, live news, AI tutor, and cross-app screen control'
+    '34 built-in Web/Android companions + 27 Windows desktop pets',
+    'Custom Character Importer (photo & multi-expression pack in IndexedDB)',
+    'Companion Studio: Web Audio Soundscapes, 4-4-6 Breathing, Habits & Hydration, Quick Expense (Kharcha) Tracker, 5 Sky Themes, 8 Room Decor items, Tic-Tac-Toe',
+    'Optional on-device local AI (Qwen2.5-0.5B WebGPU/WASM and Windows Whisper + Ollama gemma2:2b)',
+    '12 UI languages (including Arabic RTL & Hinglish) and 16 Speech-to-Text locales',
+    'Windows PC activity journal, cleaner, app launcher, and auto OTA updates',
+    'Premium Multi-Cloud AI routing (Gemini, OpenAI GPT, Anthropic Claude), Vision/PDF Q&A, Live Web Search citations, Language Tutor, and Neural Voice'
   ],
   offers: [
-    { '@type': 'Offer', price: '0', priceCurrency: 'USD', name: 'Free Offline Plan', availability: 'https://schema.org/InStock' },
+    { '@type': 'Offer', price: '0', priceCurrency: 'USD', name: 'Free Offline Edition', availability: 'https://schema.org/InStock' },
     { '@type': 'Offer', price: B.price_premium_monthly_usd, priceCurrency: 'USD', name: 'Premium Monthly (Global)', availability: 'https://schema.org/InStock' },
     { '@type': 'Offer', price: B.price_premium_yearly_usd, priceCurrency: 'USD', name: 'Premium Yearly (Global)', availability: 'https://schema.org/InStock' },
     { '@type': 'Offer', price: String(B.price_premium_monthly_inr), priceCurrency: 'INR', name: 'Premium Monthly (INR)', availability: 'https://schema.org/InStock' },
@@ -167,7 +167,7 @@ function buildFooter() {
     <div class="cols">
       <div>
         <a class="footer-brand" href="/"><img class="brand-logo" src="/logo.png" alt="EarthVasi" width="32" height="32"><span>${esc(B.brand)}</span></a>
-        <p>Offline-first personal AI assistant and animated desktop companion for Windows and Android.</p>
+        <p>Interactive anime AI companion for Web/PWA, Android, and Windows PC. 100% offline free core + Multi-Cloud AI Pro.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -255,7 +255,7 @@ function pricingSectionHtml(showControls = true) {
   return `${showControls ? `<div class="search-bar" style="justify-content:space-between">
   <div class="segmented" role="group" aria-label="Billing interval">
     <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
-    <button type="button" data-billing="yearly" aria-pressed="false">Yearly (Save 35%+)</button>
+    <button type="button" data-billing="yearly" aria-pressed="false">Yearly (Save 44%)</button>
   </div>
   <div class="segmented" role="group" aria-label="Display currency">
     <button type="button" data-currency="usd" aria-pressed="true">USD ($)</button>
@@ -264,34 +264,34 @@ function pricingSectionHtml(showControls = true) {
 </div>` : ''}
 <div class="grid">
   <div class="card">
-    <span class="card-num">01. LOCAL EDITION</span>
+    <span class="card-num">01. 100% OFFLINE CORE · 0 CLOUD API</span>
     <h3>Free Forever</h3>
-    <div class="price">$0 <small>/ forever</small></div>
-    <p>Everything needed for daily desktop and mobile organization—runs offline on your device.</p>
+    <div class="price">$0 / ₹0 <small>/ forever</small></div>
+    <p>Zero Cloud APIs, zero accounts, and full privacy—everything runs locally on your browser, phone, or PC.</p>
     <ul class="check-list">
-      <li>Offline reminders, notes, and expense tracking with local backup</li>
-      <li>35 animated companion characters with adaptive reply tone</li>
-      <li>Custom user-taught voice routines and morning briefings</li>
-      <li>Windows PC temporary file cleaner and system health check</li>
-      <li>Android media playback and hands-free reel scroll controls</li>
-      <li>Zero account sign-up and zero external API keys</li>
+      <li>34 Web/Android companions + 27 Windows desktop pets &amp; Custom Photo Importer</li>
+      <li>Companion Studio: Web Audio Soundscapes, 4-4-6 Breathing, Habits &amp; Hydration, Quick Kharcha Tracker, 5 Sky Themes, 8 Room Decor items &amp; 3&times;3 Tic-Tac-Toe</li>
+      <li>Focus HUD timer, alarms, recurring reminders, Tasks &amp; Notes, offline My Files search &amp; JSON Backup/Restore</li>
+      <li>12 UI languages (including Arabic RTL), 16 STT locales &amp; natural Hinglish understanding</li>
+      <li>Windows PC cleaner, activity journal, and optional local AI (<code>Qwen2.5-0.5B</code> WebGPU / <code>Ollama gemma2:2b</code> + Whisper)</li>
+      <li>Offline mini-games, quizzes, mood diary, jokes, shayari &amp; keyless Open-Meteo weather</li>
     </ul>
     <div class="btn-row" style="margin-bottom:0">
-      <a class="btn btn-secondary" href="/download.html">Download Free</a>
+      <a class="btn btn-secondary" href="/download.html">Get Free Edition</a>
     </div>
   </div>
   <div class="card pop">
-    <span class="card-num">02. CLOUD + AUTOMATION</span>
+    <span class="card-num">02. SERVER-SIDE MULTI-CLOUD PRO</span>
     <h3>Premium</h3>
-    <div class="price"><span data-price-premium>$4.99</span> <small data-price-unit>/ month</small></div>
-    <p data-price-note>Billed at international card checkout · Or $39 / year (save 35%)</p>
+    <div class="price"><span data-price-premium>$2.99</span> <small data-price-unit>/ month</small></div>
+    <p data-price-note>Activated via EV-XXXX Pro Key · Or $19.99 / year (save 44%)</p>
     <ul class="check-list">
-      <li>Everything included in the Free offline edition</li>
-      <li>Managed cloud AI chat—no external API keys or configuration</li>
-      <li>Live global news summaries and interactive AI study tutor</li>
-      <li>Cross-app screen control on Windows and Android</li>
-      <li>Natural male/female neural voice and tone-matched message drafts</li>
-      <li>Fair daily reset: ${B.quota_chat} AI chats, ${B.quota_agent} screen steps, ${B.quota_news} news, ${B.quota_tts} voice replies</li>
+      <li>Everything included in the 100% Offline Free Core</li>
+      <li>Multi-Cloud AI Routing across Google Gemini, OpenAI GPT &amp; Anthropic Claude (Auto mode + live provider status)</li>
+      <li>Multimodal Vision &amp; Document Q&amp;A: attach, drag-and-drop, or <code>Ctrl+V</code> paste images, PDFs, code, CSV &amp; text</li>
+      <li>Live Web Search &amp; URL Reader with clickable source citation links and personalized daily news</li>
+      <li>Interactive Language Tutor (Beginner to Advanced) + Neural Voice (<code>gemini-3.8-flash-lite-tts</code>)</li>
+      <li>Daily server-managed quotas: ${B.quota_chat} chats, ${B.quota_agent} agent/vision calls, ${B.quota_news} live news searches, ${B.quota_tts} neural TTS clips</li>
     </ul>
     <div class="btn-row" style="margin-bottom:0">
       <a class="btn btn-primary" data-buy-monthly href="https://api.earthvasi.com/buy?plan=premium_monthly" rel="nofollow">Get Monthly</a>
@@ -303,44 +303,44 @@ function pricingSectionHtml(showControls = true) {
 
 const FAQS = [
   {
-    q: 'Is EarthVasi really free to use?',
-    a: `Yes. The Free plan costs $0 and runs offline on your hardware: reminders, notes, daily expense tracking, custom routines, Windows PC cleanup, and all 35 animated characters. Premium ($${B.price_premium_monthly_usd}/month or $${B.price_premium_yearly_usd}/year; ₹${B.price_premium_monthly_inr}/month or ₹${B.price_premium_yearly_inr}/year) adds cloud AI chat, live news, AI tutor, screen control, and natural voice.`
+    q: 'Is EarthVasi Free really 100% offline with zero Cloud APIs?',
+    a: `Yes. The Free plan ($0 / ₹0 forever) requires zero cloud APIs and zero accounts. All 34 Web/Android companions (27 on Windows PC), Custom Character Importer, Companion Studio (Soundscapes, 4-4-6 Breathing, Habits, Quick Kharcha, Sky Themes, Room Decor, Tic-Tac-Toe), Focus HUD, My Files search, and optional local AI (Qwen2.5-0.5B WebGPU / Windows Ollama + Whisper) run locally on your device. Premium ($${B.price_premium_monthly_usd}/month or $${B.price_premium_yearly_usd}/year; ₹${B.price_premium_monthly_inr}/month or ₹${B.price_premium_yearly_inr}/year) adds server-side Multi-Cloud AI routing across Gemini, OpenAI GPT, and Anthropic Claude.`
   },
   {
-    q: 'Does it work without an internet connection?',
-    a: 'Yes. Everyday utilities—reminders, notes, expenses, routines, media controls, and PC cleanup—execute locally without internet. Cloud AI chat, live news, and natural neural voices are part of Premium and require connectivity.'
+    q: 'Which platforms does EarthVasi v4.24.0 support?',
+    a: 'EarthVasi runs across three unified platforms: (1) Web App / Installable PWA in Chrome, Edge, and Safari with Service Worker v4.24.0 offline caching and optional WebGPU/WASM Qwen2.5-0.5B AI; (2) Android App with a floating overlay pet, boot auto-start, call/screen awareness, and cache booster; and (3) Windows PC Desktop Pet (anime-ai-pc) that walks across your taskbar, sits on active windows, tracks an activity journal, and supports Whisper + Ollama.'
   },
   {
-    q: 'Do I need to create an account or paste OpenAI/Gemini API keys?',
-    a: 'No. The Free edition requires zero sign-up. Premium provides managed AI access with zero third-party API keys to configure.'
+    q: 'How does Multi-Cloud AI routing work in Premium?',
+    a: 'Instead of locking you to a single AI provider or asking you to expose API keys, EarthVasi Pro routes requests server-side across Google Gemini, OpenAI GPT, and Anthropic Claude with automatic fallback and live provider status badges in Settings → AI & App.'
+  },
+  {
+    q: 'Can I upload my own character photo or custom pack?',
+    a: 'Yes, for free. The Custom Character Importer lets you upload any JPG, PNG, WEBP, GIF, or HEIC photo—or a multi-expression photo pack—with automatic background removal or rounded sticker framing, saved locally in IndexedDB.'
+  },
+  {
+    q: 'What languages and voice modes are supported?',
+    a: 'EarthVasi supports 12 UI languages (English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Spanish, Arabic RTL, French, Portuguese, and Indonesian), 16 Speech-to-Text locales, natural Hinglish voice & text commands, hands-free Conversation Mode, and optional offline Whisper/browser TTS or Premium Neural Voice.'
+  },
+  {
+    q: 'How does on-device local AI work without internet?',
+    a: 'In the Web/PWA edition, you can optionally cache Qwen2.5-0.5B-Instruct (4-bit via WebGPU/WASM in a browser Web Worker, ~400 MB one-time download). On Windows PC, anime-ai-pc integrates directly with local Whisper STT and Ollama (gemma2:2b).'
+  },
+  {
+    q: 'How do I activate Premium with an EV Pro Key?',
+    a: 'After checkout, you receive an EV-XXXX-XXXX-XXXX-XXXX Pro Key. Paste it in Settings → AI & App to unlock Multi-Cloud AI, Multimodal Vision/PDF Q&A, Live Web Search citations, Language Tutor, and Neural Voice across up to 3 personal devices—zero API keys needed.'
   },
   {
     q: 'How is my personal data kept private?',
-    a: 'Your memory, notes, reminders, expenses, and settings stay stored locally on your device. When you use Premium cloud features, only the prompt (or active screen context you request) is sent over HTTPS to generate a reply, without storing your chat logs. Read the full Privacy Policy for details.'
+    a: 'Zero-Owner-API Local Core means notes, memory, habits, Quick Kharcha logs, custom characters, and My Files indexes stay locally on your device (IndexedDB / local storage). Only explicit Premium cloud prompts or attached files pass over HTTPS through our proxy without retaining chat logs. Read the full Privacy Policy.'
   },
   {
-    q: 'How do I install EarthVasi on Android?',
-    a: 'Download the APK from the Download page, open it on Android 8.0 or newer, and approve "Install from this source" when prompted. Optional Accessibility access is only needed if you want hands-free scrolling or cross-app screen actions.'
-  },
-  {
-    q: 'Windows Defender SmartScreen shows "unknown publisher." Is it safe?',
-    a: 'Newly released desktop installers without a paid EV code-signing certificate trigger SmartScreen warnings. Always download exclusively from earthvasi.com, then select "More info" followed by "Run anyway."'
-  },
-  {
-    q: 'Is EarthVasi available on Google Play or Microsoft Store?',
-    a: 'Direct downloads are hosted right here on earthvasi.com for fast updates. Future store listings will be announced on the Download page.'
-  },
-  {
-    q: 'How many devices does one Premium license cover?',
-    a: 'One Premium license key activates across up to 3 of your personal Windows or Android devices.'
-  },
-  {
-    q: 'How does optional call recording work?',
-    a: 'Call recording is an optional Premium feature that stays completely off unless you manually turn it on. Recordings stay on your device, and you are responsible for following local consent laws.'
+    q: 'How do I install on Android, Windows, or Web PWA?',
+    a: 'Launch the Web App directly in Chrome, Edge, or Safari and click Install App for PWA mode. On Android 8.0+, install the APK from the Download page. On Windows 10/11, run the anime-ai-pc package (click More info → Run anyway if SmartScreen prompts for new independent software).'
   },
   {
     q: 'What is your refund policy?',
-    a: 'Because the Free tier lets you test the app before purchasing and Premium keys deliver instantly, purchases are final. Duplicate charges, failed-debit payments, or undelivered keys are promptly resolved—see the Refund Policy.'
+    a: 'Because the Free edition lets you test everything offline first and EV Pro Keys deliver instantaneously, purchases are final. Duplicate charges or undelivered keys are promptly fixed—see our Refund Policy.'
   }
 ];
 
@@ -358,10 +358,10 @@ if (fs.existsSync(hiPath)) {
   fs.unlinkSync(hiPath);
 }
 
-// 1. HOME PAGE
+// 1. HOME PAGE (EarthVasi v4.24.0)
 writePage('index.html', {
-  title: 'EarthVasi – Offline Personal AI Assistant for PC & Android',
-  desc: 'Meet EarthVasi: an animated AI companion for Windows and Android. Manage reminders, expenses, routines, and PC cleanup offline—plus cloud AI and screen control.',
+  title: 'EarthVasi v4.24.0 – Living Anime AI Companion for Web, Android & PC',
+  desc: 'Your living anime AI companion across Web/PWA, Android, and Windows PC. 100% offline free core (Companion Studio, 34 characters, Hinglish & 12 languages) + Multi-Cloud AI Pro.',
   layout: 'full',
   prio: '1.0',
   ld: [
@@ -382,19 +382,20 @@ writePage('index.html', {
 <div class="wrap">
   <section class="hero">
     <div class="hero-copy">
-      <span class="kicker">Windows 10/11 &middot; Android 8.0+ &middot; Offline-First</span>
-      <h1>The personal AI assistant that works offline and acts on your apps</h1>
-      <p class="lead">EarthVasi is a lightweight animated companion for your Windows PC and Android phone. Capture reminders, expenses, and routines offline for free—or unlock cloud AI chat, live news, and cross-app screen control.</p>
+      <span class="kicker">EarthVasi v4.24.0 &middot; Web/PWA &middot; Android &middot; Windows PC</span>
+      <h1>Your living anime AI companion — 100% offline free tier + Multi-Cloud AI Pro</h1>
+      <p class="lead">An expressive animated companion that walks across your screen, sits on active windows, talks in Hinglish and 12+ languages, runs 100% offline wellness &amp; productivity tools free, and unlocks Gemini, OpenAI, and Claude routing with Pro.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/download.html">Download Free</a>
-        <a class="btn btn-secondary" href="/features.html">Explore Features</a>
+        <a class="btn btn-primary" href="${esc(B.web_app_url || '/download.html#web')}">Launch Web App</a>
+        <a class="btn btn-secondary" href="/download.html#windows">Download Windows PC</a>
+        <a class="btn btn-secondary" href="/download.html#android">Get Android APK / PWA</a>
       </div>
       <div class="meta-line">
-        <span>Zero account required</span>
+        <span>Zero user-exposed API keys</span>
         <span aria-hidden="true">&middot;</span>
-        <span>35 characters</span>
+        <span>Local-first storage</span>
         <span aria-hidden="true">&middot;</span>
-        <span>On-device privacy</span>
+        <span>0 Cloud API on Free</span>
       </div>
     </div>
     <div class="hero-stage" aria-label="Interactive companion preview">
@@ -406,33 +407,33 @@ writePage('index.html', {
         </div>
       </div>
       <div class="stage-characters">
-        <img data-stage-char="aarav" src="/img/aarav-happy.svg" alt="Aarav desktop companion" width="160" height="200">
-        <img data-stage-char="sakura" src="/img/sakura-happy.svg" alt="Sakura desktop companion" class="is-center" width="180" height="220">
-        <img data-stage-char="mochi" src="/img/mochi-happy.svg" alt="Mochi desktop companion" width="140" height="140">
+        <img data-stage-char="aarav" src="/img/aarav-happy.svg" alt="Aarav companion character" width="160" height="200">
+        <img data-stage-char="sakura" src="/img/sakura-happy.svg" alt="Sakura companion character" class="is-center" width="180" height="220">
+        <img data-stage-char="mochi" src="/img/mochi-happy.svg" alt="Mochi companion character" width="140" height="140">
       </div>
       <div class="stage-bubble">
-        <strong data-stage-cmd>"Remind me tomorrow at 7 AM to take vitamins"</strong>
-        <span data-stage-reply>Saved locally to your device schedule. Works offline with zero account setup.</span>
+        <strong data-stage-cmd>"Start 4-4-6 breathing &amp; rain soundscape"</strong>
+        <span data-stage-reply>Ambient synthesizer active (Web Audio API). Completing 4 cycles awards +8 Coins &amp; +3 Bond XP offline.</span>
       </div>
     </div>
   </section>
 
   <div class="kpi-strip">
     <div class="kpi-item">
-      <div class="kpi-val">0</div>
-      <div class="kpi-label">Accounts or API keys needed</div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-val">35</div>
-      <div class="kpi-label">Animated companion characters</div>
-    </div>
-    <div class="kpi-item">
       <div class="kpi-val">3</div>
-      <div class="kpi-label">Devices per Premium license</div>
+      <div class="kpi-label">Platforms: Web/PWA, Android &amp; Windows PC</div>
     </div>
     <div class="kpi-item">
-      <div class="kpi-val">100%</div>
-      <div class="kpi-label">Local storage for notes &amp; memory</div>
+      <div class="kpi-val">34 / 27</div>
+      <div class="kpi-label">Built-in Web/Android &amp; PC companions + Custom Importer</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-val">12 / 16</div>
+      <div class="kpi-label">UI languages (incl. Arabic RTL) &amp; STT locales</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-val">0</div>
+      <div class="kpi-label">Cloud APIs or keys required on Free</div>
     </div>
   </div>
 </div>
@@ -441,52 +442,26 @@ writePage('index.html', {
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="kicker">Interactive Command Explorer</span>
-        <h2>Say what you need in plain English</h2>
+        <span class="kicker">Unified v4.24.0 Ecosystem</span>
+        <h2>3 platforms, one privacy-first companion</h2>
       </div>
-      <div class="segmented" role="group" aria-label="Filter voice commands">
-        <button type="button" data-cmd-tab="all" aria-pressed="true">All</button>
-        <button type="button" data-cmd-tab="productivity" aria-pressed="false">Productivity</button>
-        <button type="button" data-cmd-tab="system" aria-pressed="false">PC &amp; Media</button>
-        <button type="button" data-cmd-tab="ai" aria-pressed="false">Routines &amp; AI</button>
-      </div>
+      <a href="/download.html">Download or launch now &rarr;</a>
     </div>
     <div class="grid">
-      <div class="card interactive" data-cmd-cat="productivity" data-preview-cmd="Remind me tomorrow at 7 AM to take vitamins" data-preview-reply="Reminder stored locally for 7:00 AM tomorrow. Triggers offline.">
-        <span class="card-num">OFFLINE REMINDERS</span>
-        <h3>Hands-free scheduling</h3>
-        <p>Create one-time or recurring alerts in one natural sentence without opening a calendar app.</p>
-        <div class="cmd-phrase"><span>"Remind me tomorrow at 7 AM..."</span><button type="button" class="copy-btn" data-copy="Remind me tomorrow at 7 AM to take vitamins">Copy</button></div>
+      <div class="card">
+        <span class="card-num">01. WEB APP / INSTALLABLE PWA</span>
+        <h3>Instant browser launch + optional WebGPU AI</h3>
+        <p>Launch instantly in Chrome, Edge, or Safari with Service Worker <code>v4.24.0</code> offline caching and optional on-device <code>Qwen2.5-0.5B-Instruct</code> (4-bit via WebGPU/WASM in a Web Worker, ~400 MB one-time cache).</p>
       </div>
-      <div class="card interactive" data-cmd-cat="productivity" data-preview-cmd="Log $6 for coffee" data-preview-reply="Added $6.00 (Coffee) to today's local expense ledger.">
-        <span class="card-num">EXPENSE TRACKER</span>
-        <h3>Three-second spending logs</h3>
-        <p>Track coffee, transit, and grocery spending by voice and ask for daily or monthly totals anytime.</p>
-        <div class="cmd-phrase"><span>"Log $6 for coffee"</span><button type="button" class="copy-btn" data-copy="Log $6 for coffee">Copy</button></div>
+      <div class="card">
+        <span class="card-num">02. ANDROID FLOATING PET</span>
+        <h3>Floats over apps with system awareness</h3>
+        <p>Your companion wanders across your Android screen above every app, auto-starts on boot, offers call and screen awareness, includes a cache booster, and delivers native voice &amp; notifications.</p>
       </div>
-      <div class="card interactive" data-cmd-cat="system" data-preview-cmd="Clean my PC" data-preview-reply="Removed safe temporary Windows caches and verified system health.">
-        <span class="card-num">WINDOWS UTILITIES</span>
-        <h3>One-command PC cleanup</h3>
-        <p>Clear safe Windows temporary files, check system health, and launch apps without hunting menus.</p>
-        <div class="cmd-phrase"><span>"Clean my PC"</span><button type="button" class="copy-btn" data-copy="Clean my PC">Copy</button></div>
-      </div>
-      <div class="card interactive" data-cmd-cat="system" data-preview-cmd="Scroll next reel" data-preview-reply="Swiped to next short video using optional Android Accessibility gesture.">
-        <span class="card-num">ANDROID GESTURES</span>
-        <h3>Media &amp; hands-free reels</h3>
-        <p>Skip music tracks, pause audio, or auto-scroll short videos while cooking or resting your hands.</p>
-        <div class="cmd-phrase"><span>"Scroll next reel"</span><button type="button" class="copy-btn" data-copy="Scroll next reel">Copy</button></div>
-      </div>
-      <div class="card interactive" data-cmd-cat="ai" data-preview-cmd="When I say good morning, read my reminders" data-preview-reply="Custom routine saved. Saying 'Good morning' now triggers your briefing.">
-        <span class="card-num">CUSTOM ROUTINES</span>
-        <h3>Teachable workflows &amp; tone</h3>
-        <p>Customize reply length, switch between concise or conversational tone, and chain daily routines.</p>
-        <div class="cmd-phrase"><span>"Keep replies short and formal"</span><button type="button" class="copy-btn" data-copy="Keep replies short and formal">Copy</button></div>
-      </div>
-      <div class="card interactive" data-cmd-cat="ai" data-preview-cmd="Quiz me on cellular biology" data-preview-reply="Starting active recall session: Question 1 of 5 ready in Tutor Mode.">
-        <span class="card-num">PREMIUM AI &amp; AGENT</span>
-        <h3>Cloud chat, news &amp; screen agent</h3>
-        <p>Get live news briefings, practice with an AI tutor, draft messages, and automate screen tasks.</p>
-        <div class="cmd-phrase"><span>"Read today's top tech news"</span><button type="button" class="copy-btn" data-copy="Read today's top tech news">Copy</button></div>
+      <div class="card">
+        <span class="card-num">03. WINDOWS PC DESKTOP PET</span>
+        <h3>Taskbar walker, Whisper STT &amp; Ollama</h3>
+        <p><code>anime-ai-pc</code> walks across your taskbar, sits on active windows, tracks your cursor and activity journal ("what was I doing?"), runs local Whisper + <code>Ollama gemma2:2b</code>, controls apps, and auto-updates via OTA.</p>
       </div>
     </div>
   </div>
@@ -496,32 +471,126 @@ writePage('index.html', {
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="kicker">Architecture &amp; Design</span>
-        <h2>Built for speed, clarity, and user control</h2>
+        <span class="kicker">Companion Studio (100% Offline Free Suite)</span>
+        <h2>Wellness, habits, expenses, and room decor—all local</h2>
       </div>
-      <a href="/features.html">See all capabilities &rarr;</a>
+      <a href="/features.html#studio">Explore full offline core &rarr;</a>
+    </div>
+    <div class="bento">
+      <div class="card">
+        <span class="card-num">WEB AUDIO SYNTH</span>
+        <h3>Ambient Focus Soundscapes</h3>
+        <p>Procedural Web Audio API synthesizer generating Rain, Ocean Waves, Forest Wind, and Focus Hum with a live volume slider—zero external audio files.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">GUIDED WELLNESS</span>
+        <h3>4-4-6 Breathing Trainer</h3>
+        <p>Animated visual orb guiding 4s Inhale &rarr; 4s Hold &rarr; 6s Exhale across 4 cycles, awarding +8 Coins and +3 Bond XP on completion.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">DAILY STREAKS</span>
+        <h3>Habit &amp; Hydration Tracker</h3>
+        <p>Track Water (0/8 glasses), 15m Walk, 20m Study, and custom daily habits with a live progress bar, auto daily reset, and +3 Coins rewards.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">VOICE-SYNCED LEDGER</span>
+        <h3>Quick Kharcha (Expense) Tracker</h3>
+        <p>Speak <code>kharcha 200 chai</code> or tap 1-tap presets (₹20 Chai, ₹100 Food, ₹50 Travel) for Today &amp; Month totals with instant Undo.</p>
+      </div>
+      <div class="card span-2">
+        <span class="card-num">ECONOMY, DECOR &amp; GAMES</span>
+        <h3>Coins, 5 Sky Themes, 8 Room Items &amp; Mini-Games</h3>
+        <p>Earn coins through chats, streaks, and missions to unlock 5 Sky Themes (Space, Sunset, Garden, Sakura, Ocean) and 8 Room Decor items. Play visual 3&times;3 Tic-Tac-Toe, Quiz, Riddles, Word Chain, Rock-Paper-Scissors, Guess Number, or log your Mood Diary &amp; Weekly Report—all offline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Interactive Command &amp; Brain Explorer</span>
+        <h2>Click any card to preview on the companion stage</h2>
+      </div>
+      <div class="segmented" role="group" aria-label="Filter commands">
+        <button type="button" data-cmd-tab="all" aria-pressed="true">All</button>
+        <button type="button" data-cmd-tab="studio" aria-pressed="false">Studio &amp; Brain</button>
+        <button type="button" data-cmd-tab="system" aria-pressed="false">PC &amp; Android</button>
+        <button type="button" data-cmd-tab="ai" aria-pressed="false">Multi-Cloud Pro</button>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card interactive" data-cmd-cat="studio" data-preview-cmd="kharcha 200 chai" data-preview-reply="Logged ₹200 (Chai) to Quick Kharcha Tracker. Today & Month totals updated locally.">
+        <span class="card-num">QUICK KHARCHA</span>
+        <h3>Voice-synced expense logs</h3>
+        <p>Capture Hinglish or English expenses in seconds with 1-tap presets and instant Undo.</p>
+        <div class="cmd-phrase"><span>"kharcha 200 chai"</span><button type="button" class="copy-btn" data-copy="kharcha 200 chai">Copy</button></div>
+      </div>
+      <div class="card interactive" data-cmd-cat="studio" data-preview-cmd="aaj ka plan" data-preview-reply="Focus HUD timer ready. Today's tasks, hydration (0/8), and recurring reminders loaded offline.">
+        <span class="card-num">LOCAL BRAIN &amp; MY FILES</span>
+        <h3>Briefings, Focus HUD &amp; local files</h3>
+        <p>Clickable Focus timer, alarms, Tasks &amp; Notes, Open-Meteo weather, and offline search across <code>.txt/.md/.csv/.json/.html</code>.</p>
+        <div class="cmd-phrase"><span>"aaj ka plan"</span><button type="button" class="copy-btn" data-copy="aaj ka plan">Copy</button></div>
+      </div>
+      <div class="card interactive" data-cmd-cat="system" data-preview-cmd="What was I doing? &middot; Clean my PC" data-preview-reply="Checked Windows activity journal, cleared temporary caches, and inspected system health.">
+        <span class="card-num">WINDOWS DESKTOP PET</span>
+        <h3>Activity journal &amp; PC cleaner</h3>
+        <p>Track context, launch apps, take screenshots, and run self-diagnostics on Windows 10/11.</p>
+        <div class="cmd-phrase"><span>"Clean my PC"</span><button type="button" class="copy-btn" data-copy="Clean my PC">Copy</button></div>
+      </div>
+      <div class="card interactive" data-cmd-cat="system" data-preview-cmd="Scroll next reel &middot; Boost cache" data-preview-reply="Floating pet performed swipe gesture via Android Accessibility and cleared safe app cache.">
+        <span class="card-num">ANDROID OVERLAY</span>
+        <h3>Floating pet &amp; media controls</h3>
+        <p>Auto-start on boot, call awareness, hands-free reel scrolling, and quick cache booster.</p>
+        <div class="cmd-phrase"><span>"Scroll next reel"</span><button type="button" class="copy-btn" data-copy="Scroll next reel">Copy</button></div>
+      </div>
+      <div class="card interactive" data-cmd-cat="ai" data-preview-cmd="Summarize this PDF &amp; cite sources" data-preview-reply="Routed via Multi-Cloud Auto (Gemini / OpenAI / Claude). Extracted key findings with clickable links.">
+        <span class="card-num">MULTIMODAL PRO</span>
+        <h3>Vision, PDF Q&amp;A &amp; Web Search</h3>
+        <p>Drag-and-drop or <code>Ctrl+V</code> paste images, PDFs, code &amp; CSV, or get live search answers with clickable citations.</p>
+        <div class="cmd-phrase"><span>"Summarize attached PDF"</span><button type="button" class="copy-btn" data-copy="Summarize attached PDF">Copy</button></div>
+      </div>
+      <div class="card interactive" data-cmd-cat="ai" data-preview-cmd="Practice Spanish conversation (Beginner)" data-preview-reply="Tutor Mode active: bilingual Hinglish/English explanations, roleplay dialogue, and word-of-the-day ready.">
+        <span class="card-num">LANGUAGE TUTOR &amp; TTS</span>
+        <h3>Bilingual tutor &amp; Neural Voice</h3>
+        <p>Roleplay from Beginner to Advanced with character-matched neural voice (<code>gemini-3.8-flash-lite-tts</code>).</p>
+        <div class="cmd-phrase"><span>"Start Beginner roleplay"</span><button type="button" class="copy-btn" data-copy="Start Beginner roleplay">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Pro Multi-Cloud Proxy &amp; Global Speech</span>
+        <h2>Server-side Gemini, OpenAI &amp; Claude routing—zero exposed API keys</h2>
+      </div>
+      <a href="/features.html#pro">See all Pro capabilities &rarr;</a>
     </div>
     <div class="bento">
       <div class="card span-2">
-        <span class="card-num">01. OFFLINE-FIRST ENGINE</span>
-        <h3>Core productivity runs locally on your hardware</h3>
-        <p>Reminders, notes, spending logs, routines, and Windows cleanup execute directly on your CPU without waiting for remote cloud round-trips or burning mobile data.</p>
+        <span class="card-num">MULTI-CLOUD AI ROUTING (PRO)</span>
+        <h3>Smart fallback across Google Gemini, OpenAI GPT &amp; Anthropic Claude</h3>
+        <p>Use the <code>Auto</code> selector with live provider status badges inside <code>Settings &rarr; AI &amp; App</code>. Attach files via the paperclip button, drag-and-drop onto the stage, or <code>Ctrl+V</code> clipboard paste for Images, PDFs, Code, CSV, and Text—plus Google Search grounding with clickable source citations and URL Reader.</p>
       </div>
       <div class="card">
-        <span class="card-num">02. PRIVATE MEMORY</span>
-        <h3>Your data stays on your device</h3>
-        <p>Notes, personal preferences, and backups remain stored locally. Cloud Premium requests pass through HTTPS solely to generate an answer without retaining chat logs.</p>
+        <span class="card-num">12 LANGUAGES &amp; HINGLISH</span>
+        <h3>Built for global &amp; Indian voices</h3>
+        <p>Switch across 12 UI languages (English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Spanish, Arabic RTL, French, Portuguese, Indonesian) and 16 Speech-to-Text locales with natural Hinglish understanding and hands-free Conversation Mode.</p>
       </div>
       <div class="card">
-        <span class="card-num">03. VISUAL TRANSPARENCY</span>
-        <h3>35 expressive companions</h3>
-        <p>Characters visually show when the assistant is listening, thinking, searching, or done—making automated actions easy to follow and interrupt anytime.</p>
+        <span class="card-num">COMPANION ROSTER &amp; IMPORTER</span>
+        <h3>34 Web/Android + 27 PC characters</h3>
+        <p>Pick Sakura, Akane, Haru, Kai, Luna, Aarav, Diya, Kabir, Meera, Veer, or import any JPG/PNG/WEBP/GIF/HEIC photo or multi-expression pack with background removal saved locally in IndexedDB. <a href="/characters.html">Preview roster &rarr;</a></p>
       </div>
       <div class="card span-2">
-        <span class="card-num">04. CROSS-DEVICE WORKSPACE</span>
-        <h3>Seamless desktop and mobile companion experience</h3>
+        <span class="card-num">ARCHITECTURE &amp; PRIVACY GUARANTEE</span>
+        <h3>Zero-Owner-API Local Core + Server-Side Pro Proxy</h3>
         <div class="media-frame" style="margin-top:16px">
-          <img src="/og.jpg" alt="EarthVasi desktop and mobile companion interface overview" width="1280" height="720" loading="lazy">
+          <img src="/og.jpg" alt="EarthVasi v4.24.0 companion interface across desktop, mobile, and web" width="1280" height="720" loading="lazy">
         </div>
       </div>
     </div>
@@ -532,10 +601,10 @@ writePage('index.html', {
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="kicker">Transparent Pricing</span>
-        <h2>Start free offline. Upgrade only when you want cloud AI.</h2>
+        <span class="kicker">Pricing &amp; EV Pro Key Activation</span>
+        <h2>Zero user-exposed API keys &middot; Local-first storage</h2>
       </div>
-      <a href="/pricing.html">Full plan comparison &rarr;</a>
+      <a href="/pricing.html">Full feature comparison &rarr;</a>
     </div>
     ${pricingSectionHtml(true)}
   </div>
@@ -546,7 +615,7 @@ writePage('index.html', {
     <div class="section-head">
       <div>
         <span class="kicker">Common Questions</span>
-        <h2>Straight answers before you install</h2>
+        <h2>Straight answers before you start</h2>
       </div>
       <a href="/faq.html">Browse all FAQs &rarr;</a>
     </div>
@@ -558,67 +627,83 @@ writePage('index.html', {
 
 // 2. FEATURES PAGE
 writePage('features.html', {
-  title: 'Features – Offline Voice Assistant & Screen Agent | EarthVasi',
-  desc: 'Explore EarthVasi features for Windows and Android: offline reminders, expense logs, PC cleaner, custom routines, 35 characters, and cloud AI screen control.',
+  title: 'Features – Companion Studio, 3 Platforms & Multi-Cloud AI Pro | EarthVasi v4.24.0',
+  desc: 'Complete EarthVasi v4.24.0 feature guide: 100% offline Companion Studio, WebGPU Qwen2.5 & Windows Ollama, 12 languages, Custom Character Importer, and Multi-Cloud AI Pro.',
   crumbs: [['Features', '/features.html']],
   prio: '0.9',
   ld: [APP_LD],
   body: `
 <div class="crumbs"><a href="/">Home</a> &rsaquo; Features</div>
-<h1>Everything EarthVasi does for you</h1>
-<p class="lead">Local utilities execute offline on Windows and Android for free. Managed cloud intelligence and cross-app screen control activate when you upgrade to Premium.</p>
+<h1>Everything inside EarthVasi v4.24.0</h1>
+<p class="lead">Built on a <strong>Zero-Owner-API Local Core + Server-Side Multi-Cloud AI Proxy</strong> architecture: 100% offline tools stay free forever with 0 Cloud APIs, while Pro unlocks Gemini, OpenAI GPT, and Claude routing.</p>
 
-<h2>01. Free Offline Features</h2>
+<h2 id="platforms">01. Three-Platform Ecosystem</h2>
 <div class="grid">
-  <div class="card"><h3>Natural English voice &amp; text</h3><p>Speak or type everyday requests without rigid command syntax.</p></div>
-  <div class="card"><h3>Reminders, notes &amp; expenses</h3><p>Capture scheduled alerts, quick notes, and spending totals locally with full backup and restore.</p></div>
-  <div class="card"><h3>Custom routines &amp; tone</h3><p>Set concise or detailed reply preferences and teach multi-step routines triggered by one phrase.</p></div>
-  <div class="card"><h3>Expressive status gestures</h3><p>35 animated characters visually indicate listening, searching, thinking, and task completion.</p></div>
-  <div class="card"><h3>Android media &amp; reels</h3><p>Skip songs, pause playback, like videos, or enable timed auto-scroll with break reminders via Accessibility.</p></div>
-  <div class="card"><h3>Windows PC cleaner &amp; health</h3><p>Clear safe temporary system files, inspect health metrics, and fix common slowdowns in one command.</p></div>
+  <div class="card"><h3>Web App / Installable PWA</h3><p>Launch instantly in Chrome, Edge, or Safari with Service Worker <code>v4.24.0</code> offline caching and optional on-device <code>Qwen2.5-0.5B-Instruct</code> (4-bit WebGPU/WASM in a Web Worker, ~400 MB one-time cache).</p></div>
+  <div class="card"><h3>Android App</h3><p>Floating overlay pet that wanders across all apps, auto-starts on boot, provides call and screen awareness, includes a cache booster, and triggers native voice &amp; notifications.</p></div>
+  <div class="card"><h3>Windows PC Desktop Pet</h3><p><code>anime-ai-pc</code> walks across your taskbar, sits on active windows, tracks cursor and activity journal ("what was I doing?"), runs Whisper STT + <code>Ollama gemma2:2b</code> + Windows TTS, and auto-updates via OTA.</p></div>
 </div>
 
-<h2>02. Premium Cloud &amp; Automation Features</h2>
+<h2 id="studio">02. Companion Studio &amp; Local Brain (Free Forever · 0 Cloud APIs)</h2>
 <div class="grid">
-  <div class="card"><h3>Managed cloud AI chat</h3><p>Ask complex questions and brainstorm freely without configuring external API keys.</p></div>
-  <div class="card"><h3>Live news &amp; study tutor</h3><p>Get real-time global headlines or quiz yourself interactively in Tutor Mode.</p></div>
-  <div class="card"><h3>Cross-app screen control</h3><p>Open applications, type, scroll, and search across Windows and Android workflows on request.</p></div>
-  <div class="card"><h3>Natural neural voices</h3><p>Switch to lifelike male or female voice responses instead of basic device speech synthesis.</p></div>
-  <div class="card"><h3>Message drafts in your style</h3><p>Draft email, SMS, or chat replies that match your tone—you always review and press send.</p></div>
-  <div class="card"><h3>Optional call recording</h3><p>Off by default and stored locally when enabled by you. Always follow local consent laws.</p></div>
+  <div class="card"><h3>Ambient Focus Soundscapes</h3><p>Procedural Web Audio API synthesizer for Rain, Ocean Waves, Forest Wind, and Focus Hum with a live volume slider—no external audio files.</p></div>
+  <div class="card"><h3>Guided 4-4-6 Breathing Trainer</h3><p>Animated orb guiding 4s Inhale &rarr; 4s Hold &rarr; 6s Exhale (4 cycles), awarding +8 Coins and +3 Bond XP.</p></div>
+  <div class="card"><h3>Habit &amp; Hydration Tracker</h3><p>Water (0/8 glasses), 15m Walk, 20m Study, and custom habits with progress bar, auto daily reset, and +3 Coins rewards.</p></div>
+  <div class="card"><h3>Quick Kharcha (Expense) Tracker</h3><p>Voice-synced expense logging (<code>kharcha 200 chai</code>), Today &amp; Month totals, 1-tap presets (₹20 Chai, ₹100 Food, ₹50 Travel), and Undo.</p></div>
+  <div class="card"><h3>Coins, Room Decor &amp; Mini-Games</h3><p>Earn coins from chats, streaks &amp; missions to unlock 5 Sky Themes (Space, Sunset, Garden, Sakura, Ocean) &amp; 8 Room Decor items, plus visual 3&times;3 Tic-Tac-Toe, Quiz, Riddles, Word Chain, RPS, Jokes, Shayari &amp; Mood Diary.</p></div>
+  <div class="card"><h3>Productivity, My Files &amp; Backup</h3><p>Live clickable Focus HUD (<code>Focus MM:SS</code>), alarms, recurring reminders, <code>aaj ka plan</code> briefing, Tasks &amp; Notes, offline <code>My Files</code> search (<code>.txt/.md/.csv/.json/.html</code>), Open-Meteo weather, self-diagnostics &amp; JSON Backup/Restore.</p></div>
+</div>
+
+<h2 id="languages">03. Speech, 12 UI Languages &amp; Custom Characters</h2>
+<div class="grid">
+  <div class="card"><h3>12 UI Languages (Incl. Arabic RTL)</h3><p>English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Spanish, Arabic (RTL), French, Portuguese, and Indonesian—plus Hinglish natural speech understanding.</p></div>
+  <div class="card"><h3>16 STT Locales &amp; Hands-Free Mode</h3><p>Continuous hands-free Conversation Mode, system/browser TTS, offline Windows Whisper STT, and optional local LLMs (<code>Qwen2.5-0.5B</code> / <code>Ollama gemma2:2b</code>).</p></div>
+  <div class="card"><h3>Custom Character Importer</h3><p>Upload any JPG, PNG, WEBP, GIF, or HEIC photo or multi-expression photo pack with auto background removal or rounded sticker framing saved locally in IndexedDB.</p></div>
+</div>
+
+<h2 id="pro">04. Premium Multi-Cloud AI &amp; Multimodal Suite</h2>
+<div class="grid">
+  <div class="card"><h3>Multi-Cloud AI Routing</h3><p>Smart switching &amp; fallback across Google Gemini, OpenAI GPT, and Anthropic Claude with <code>Auto</code> selector and live provider status badges in <code>Settings &rarr; AI &amp; App</code>.</p></div>
+  <div class="card"><h3>Multimodal Vision &amp; Document Q&amp;A</h3><p>Attach via paperclip button, drag-and-drop onto the stage, or <code>Ctrl+V</code> paste images, PDFs, Code, CSV, and Text files.</p></div>
+  <div class="card"><h3>Live Web Search &amp; URL Reader</h3><p>Real-time Google Search grounding with clickable source citation links inside the speech bubble &amp; chat log, plus daily news topics.</p></div>
+  <div class="card"><h3>Interactive Language Tutor</h3><p>Bilingual coaching from Beginner to Advanced with Hinglish explanations, roleplay dialogues, quizzes, and word-of-the-day.</p></div>
+  <div class="card"><h3>Natural Neural Voice</h3><p>High-quality neural TTS (<code>gemini-3.8-flash-lite-tts</code>) with character-matched gender and speed controls.</p></div>
+  <div class="card"><h3>Generous Daily Cloud Quotas</h3><p>120 chats, 60 agent/vision calls, 30 live news searches, and 60 neural TTS clips daily—activated via an <code>EV-XXXX-XXXX-XXXX-XXXX</code> Pro Key.</p></div>
 </div>
 
 <div class="callout">
-  <strong>Permission control:</strong> System features depend on your OS version and explicit permissions you grant. You can disable any permission anytime in Windows or Android Settings.
+  <strong>Zero user-exposed API keys &middot; Local-first storage:</strong> Personal files, habits, expenses, and custom characters stay on your device; cloud features never ask you to paste API keys.
 </div>
 ${ctaBand()}`
 });
 
 // 3. CHARACTERS PAGE
 const CHARACTERS = [
-  { id: 'sakura', name: 'Sakura', role: 'Energetic Organizer', bio: 'Bright, attentive companion ideal for rapid task capture, study sessions, and morning briefings.' },
-  { id: 'aarav', name: 'Aarav', role: 'Focused Tech Lead', bio: 'Calm, structured companion suited for Windows maintenance, developer shortcuts, and concise replies.' },
-  { id: 'mochi', name: 'Mochi', role: 'Minimalist Mascot', bio: 'Compact floating companion that stays tucked neatly near your taskbar or screen edge.' },
-  { id: 'luna', name: 'Luna', role: 'Evening Study Partner', bio: 'Composed companion built for deep reading, language tutoring, and distraction-free focus.' },
-  { id: 'ember', name: 'Ember', role: 'High-Tempo Helper', bio: 'Expressive companion designed for quick hands-free media controls, timers, and workouts.' },
-  { id: 'meera', name: 'Meera', role: 'Everyday Planner', bio: 'Balanced companion tailored for daily schedules, expense logging, and routine reminders.' }
+  { id: 'sakura', name: 'Sakura', role: 'Energetic Organizer', bio: 'Bright anime companion ideal for Focus HUD sprints, habit streaks, and morning briefings.' },
+  { id: 'aarav', name: 'Aarav', role: 'Focused Tech Lead', bio: 'Calm companion built for Windows taskbar monitoring, local code Q&A, and concise replies.' },
+  { id: 'mochi', name: 'Mochi', role: 'Minimalist Mascot', bio: 'Compact floating companion that walks smoothly across screen edges and sits on open windows.' },
+  { id: 'luna', name: 'Luna', role: 'Evening Study Partner', bio: 'Composed companion tailored for 4-4-6 breathing, ambient soundscapes, and Language Tutor roleplay.' },
+  { id: 'ember', name: 'Ember', role: 'High-Tempo Helper', bio: 'Expressive companion for hands-free Hinglish voice commands, Android reels, and quick timers.' },
+  { id: 'meera', name: 'Meera', role: 'Everyday Planner', bio: 'Balanced companion suited for Quick Kharcha expense logs, Mood Diary reflections, and reminders.' }
 ];
 
+const EXTRA_ROSTER = ['Akane', 'Haru', 'Kai', 'Diya', 'Kabir', 'Veer'];
+
 writePage('characters.html', {
-  title: 'Characters – 35 Animated AI Companions | EarthVasi',
-  desc: 'Preview EarthVasi animated desktop and mobile companions. Toggle expressions, switch companions anytime, and customize response tone.',
+  title: 'Characters – 34 Web/Android + 27 PC Companions & Custom Importer | EarthVasi',
+  desc: 'Explore 34 built-in Web/Android companions and 27 Windows desktop pets in EarthVasi v4.24.0—plus the Custom Character Photo & Multi-Expression Importer.',
   crumbs: [['Characters', '/characters.html']],
   prio: '0.8',
   ld: [{
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'EarthVasi Character Roster',
-    description: 'Featured animated companions from EarthVasi’s 35-character desktop and Android collection.'
+    name: 'EarthVasi v4.24.0 Character Roster',
+    description: '34 built-in Web/Android anime & Indian companions, 27 Windows desktop companions, plus local Custom Character Importer.'
   }],
   body: `
 <div class="crumbs"><a href="/">Home</a> &rsaquo; Characters</div>
-<h1>Meet your screen companions</h1>
-<p class="lead">EarthVasi includes 35 animated characters across desktop and Android. Preview six featured companions below and toggle between their Happy and Focused expressions.</p>
+<h1>34+ living companions—or upload your own</h1>
+<p class="lead">EarthVasi v4.24.0 ships with <strong>34 built-in companions on Web &amp; Android</strong> and <strong>27 desktop companions on Windows PC</strong>—including Sakura, Akane, Haru, Kai, Luna, Aarav, Diya, Kabir, Meera, Veer, and more.</p>
 
 <div class="search-bar">
   <span style="font-weight:600">Preview expression:</span>
@@ -639,15 +724,22 @@ writePage('characters.html', {
 </div>
 
 <div class="callout">
-  <strong>Full 35-character library inside the app:</strong> All 35 characters are unlocked on the Free tier—switch companions or hide the overlay anytime from Settings.
+  <strong>Also in the 34-character library:</strong> ${EXTRA_ROSTER.join(', ')}, and 22 additional anime &amp; Indian companions—all unlocked free with zero cloud APIs.
+</div>
+
+<h2>Custom Character Importer (Free &amp; Local)</h2>
+<div class="card">
+  <span class="card-num">INDEXEDDB LOCAL STORAGE</span>
+  <h3>Upload Your Own Photo or Multi-Expression Pack</h3>
+  <p>Drop in any <code>JPG</code>, <code>PNG</code>, <code>WEBP</code>, <code>GIF</code>, or <code>HEIC</code> photo—or a multi-expression pack for idle, talking, happy, and thinking states. EarthVasi applies automatic background removal or rounded sticker framing and saves everything privately inside local IndexedDB storage.</p>
 </div>
 ${ctaBand()}`
 });
 
 // 4. DOWNLOAD PAGE
 writePage('download.html', {
-  title: 'Download EarthVasi for Windows & Android (Free)',
-  desc: 'Download EarthVasi free for Windows 10/11 PCs and Android 8.0+ smartphones. Step-by-step installation guide and system requirements.',
+  title: 'Download EarthVasi v4.24.0 – Web/PWA, Windows PC & Android',
+  desc: 'Launch the EarthVasi v4.24.0 Web/PWA app or download free installers for Windows 10/11 (anime-ai-pc) and Android 8.0+ (floating overlay pet).',
   crumbs: [['Download', '/download.html']],
   prio: '0.9',
   ld: [
@@ -655,118 +747,135 @@ writePage('download.html', {
     {
       '@context': 'https://schema.org',
       '@type': 'HowTo',
-      name: 'How to install EarthVasi on Windows and Android',
+      name: 'How to launch or install EarthVasi v4.24.0 on Web, Windows, and Android',
       step: [
-        { '@type': 'HowToStep', name: 'Download the installer', text: 'Select Windows or Android on earthvasi.com/download.html to download the official package.' },
-        { '@type': 'HowToStep', name: 'Approve OS install prompt', text: 'On Android allow installation from your browser; on Windows SmartScreen click More info then Run anyway.' },
-        { '@type': 'HowToStep', name: 'Pick your companion', text: 'Launch EarthVasi, choose one of 35 characters, and start using offline voice and text tools immediately.' }
+        { '@type': 'HowToStep', name: 'Choose your platform', text: 'Launch the Web/PWA directly in your browser or download the Windows PC (anime-ai-pc) or Android APK package.' },
+        { '@type': 'HowToStep', name: 'Approve OS or browser install prompt', text: 'Click Install App for PWA, allow APK install on Android, or click More info then Run anyway on Windows SmartScreen.' },
+        { '@type': 'HowToStep', name: 'Start offline or enter EV Pro Key', text: 'Use all Companion Studio & offline tools immediately for $0, or paste an EV-XXXX Pro Key in Settings → AI & App.' }
       ]
     }
   ],
   body: `
 <div class="crumbs"><a href="/">Home</a> &rsaquo; Download</div>
-<h1>Download EarthVasi</h1>
-<p class="lead">Free to start on Windows and Android. No sign-up wall and no API keys required.</p>
+<h1>Launch or download EarthVasi v4.24.0</h1>
+<p class="lead">One living companion across Web/PWA, Windows PC, and Android. Zero accounts and zero Cloud APIs required to start.</p>
 
 <div class="btn-row">
-  <a class="btn btn-primary" href="${esc(B.windows_url)}">Download for Windows</a>
-  <a class="btn btn-secondary" href="${esc(B.android_url)}">Download for Android (APK)</a>
+  <a class="btn btn-primary" href="${esc(B.web_app_url || '/download.html#web')}">Launch Web App (PWA)</a>
+  <a class="btn btn-secondary" href="${esc(B.windows_url)}">Download Windows PC</a>
+  <a class="btn btn-secondary" href="${esc(B.android_url)}">Download Android APK</a>
 </div>
 
 <div class="search-bar">
   <span style="font-weight:600">Setup guide for:</span>
-  <div class="segmented" role="group" aria-label="Operating system guide">
+  <div class="segmented" role="group" aria-label="Platform setup guide">
     <button type="button" data-os-tab="windows" aria-pressed="true">Windows PC</button>
-    <button type="button" data-os-tab="android" aria-pressed="false">Android Phone</button>
+    <button type="button" data-os-tab="android" aria-pressed="false">Android APK</button>
+    <button type="button" data-os-tab="web" aria-pressed="false">Web App / PWA</button>
   </div>
 </div>
 
 <div data-os-panel="windows">
-  <h2>Install on Windows 10 &amp; Windows 11</h2>
+  <h2>Install Windows Desktop Pet (<code>anime-ai-pc</code>)</h2>
   <ol class="steps">
-    <li><strong>Download the Windows package</strong> using the primary download button above.</li>
-    <li><strong>Approve Windows SmartScreen</strong> if shown: click <b>More info &rarr; Run anyway</b>. New independent desktop software displays this prompt until signed with an enterprise EV certificate.</li>
-    <li><strong>Launch EarthVasi</strong> to place your chosen companion on the desktop and verify your microphone input.</li>
+    <li><strong>Download the Windows package</strong> using the Download Windows PC button above.</li>
+    <li><strong>Approve Windows SmartScreen</strong> if prompted: select <b>More info &rarr; Run anyway</b>.</li>
+    <li><strong>Meet your taskbar companion:</strong> Your pet walks across the taskbar, sits on active windows, tracks your cursor &amp; activity journal, and updates automatically via OTA.</li>
+    <li><strong>Optional local AI:</strong> Pair with offline Whisper STT and local <code>Ollama (gemma2:2b)</code> plus Windows TTS for 100% private PC intelligence.</li>
   </ol>
 </div>
 
 <div data-os-panel="android" class="hidden">
-  <h2>Install on Android 8.0+</h2>
+  <h2>Install Android App (Floating Overlay Pet)</h2>
   <ol class="steps">
-    <li><strong>Download the official APK</strong> directly onto your Android phone.</li>
-    <li><strong>Open the APK file</strong> and approve "Install from this source" for your browser or file manager.</li>
-    <li><strong>Launch EarthVasi</strong>, pick a character, and use offline reminders, notes, and expenses immediately.</li>
-    <li><strong>Optional Accessibility setup:</strong> Only enable Settings &rarr; Accessibility if you want hands-free reel scrolling or cross-app screen control.</li>
+    <li><strong>Download the official APK</strong> onto your Android 8.0+ phone.</li>
+    <li><strong>Open the APK file</strong> and allow "Install from this source" for your browser or file manager.</li>
+    <li><strong>Enable Floating Overlay &amp; Boot Auto-Start:</strong> Let your companion wander over active apps, monitor calls/screen awareness on request, and trigger native voice &amp; cache booster tools.</li>
+    <li><strong>Optional Accessibility setup:</strong> Enable Settings &rarr; Accessibility only when you want hands-free scrolling or cross-app screen actions.</li>
   </ol>
   <div class="callout">
-    <strong>Upgrading from an older test build?</strong> If Android reports a package signature conflict, uninstall the earlier build first, then install this release.
+    <strong>Upgrading from an older build?</strong> Uninstall any earlier differently-signed test build first if Android reports a package signature conflict.
   </div>
 </div>
 
-<h2>System notes</h2>
+<div data-os-panel="web" class="hidden">
+  <h2>Launch Web App &amp; Install PWA (<code>v4.24.0</code>)</h2>
+  <ol class="steps">
+    <li><strong>Open <a href="${esc(B.web_app_url || '/')}">${esc(B.web_app_url || 'EarthVasi Web')}</a></strong> in Chrome, Edge, or Safari on desktop or mobile.</li>
+    <li><strong>Install as an app (PWA):</strong> Click the browser's Install icon (or Share &rarr; Add to Home Screen on iOS/Safari) to enable Service Worker <code>v4.24.0</code> offline caching.</li>
+    <li><strong>Optional WebGPU / WASM Offline AI:</strong> Enable on-device <code>Qwen2.5-0.5B-Instruct</code> (4-bit Web Worker, ~400 MB one-time cache) inside Settings for local LLM chat with zero internet.</li>
+  </ol>
+</div>
+
+<h2>Platform matrix</h2>
 <div class="tw">
   <table>
-    <tr><th>Platform</th><th>Minimum Requirement</th><th>Offline Core</th></tr>
-    <tr><td>Windows PC</td><td>Windows 10 or Windows 11 (64-bit)</td><td>Included free</td></tr>
-    <tr><td>Android</td><td>Android 8.0 (Oreo) or newer</td><td>Included free</td></tr>
-    <tr><td>Verification</td><td>Download exclusively from earthvasi.com</td><td>Local data stays on device</td></tr>
+    <thead>
+      <tr><th>Platform</th><th>Companions</th><th>Offline AI Engine</th><th>Offline Core</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Web App / Installable PWA</td><td>34 built-in + Custom Photo Pack</td><td>Optional <code>Qwen2.5-0.5B</code> (WebGPU/WASM)</td><td>Included free</td></tr>
+      <tr><td>Android 8.0+ (Floating Pet)</td><td>34 built-in + Custom Photo Pack</td><td>Native speech + local brain</td><td>Included free</td></tr>
+      <tr><td>Windows 10/11 (<code>anime-ai-pc</code>)</td><td>27 desktop pets + Custom Pack</td><td>Whisper STT + <code>Ollama gemma2:2b</code></td><td>Included free</td></tr>
+    </tbody>
   </table>
 </div>
-${ctaBand('Need help setting up?', 'Browse answers to common installation questions or reach our support team.')}`
+${ctaBand('Questions about setup or EV Pro Keys?', 'Browse answers to common installation questions or reach our support team.')}`
 });
 
 // 5. PRICING PAGE
 writePage('pricing.html', {
-  title: 'Pricing – Free Offline & Premium Plans | EarthVasi',
-  desc: 'Compare EarthVasi Free ($0 offline forever) and Premium ($4.99/mo or $39/yr; ₹399/mo or ₹2,999/yr). Global card and UPI checkout.',
+  title: 'Pricing – ₹0 Offline Free vs Premium (₹149/mo · $2.99) | EarthVasi v4.24.0',
+  desc: 'Compare EarthVasi Free (₹0 / $0 — 0 Cloud APIs, 100% offline core) and Premium (₹149/mo or ₹999/yr; $2.99/mo or $19.99/yr) with Multi-Cloud AI routing.',
   crumbs: [['Pricing', '/pricing.html']],
   prio: '0.85',
   ld: [APP_LD],
   body: `
 <div class="crumbs"><a href="/">Home</a> &rsaquo; Pricing</div>
-<h1>Simple, honest pricing</h1>
-<p class="lead">Keep everyday offline utilities free forever. Upgrade to Premium only when you want managed cloud AI, live news, AI tutor, and screen automation.</p>
+<h1>Simple, transparent pricing</h1>
+<p class="lead"><strong>Zero user-exposed API keys &middot; Local-first storage.</strong> The Free Core runs 100% offline with 0 Cloud APIs. Upgrade via an <code>EV-XXXX-XXXX-XXXX-XXXX</code> Pro Key whenever you want server-side Multi-Cloud AI.</p>
 
 ${pricingSectionHtml(true)}
 
-<h2>Full feature comparison</h2>
+<h2>Free vs. Premium comparison</h2>
 <div class="tw">
   <table>
     <thead>
-      <tr><th>Capability</th><th>Free ($0)</th><th>Premium</th></tr>
+      <tr><th>Feature / Capability</th><th>Free (₹0 / $0 · 0 Cloud API)</th><th>Premium (₹149/mo · $2.99)</th></tr>
     </thead>
     <tbody>
-      <tr><td>Reminders, notes &amp; expense tracking</td><td>Unlimited, offline</td><td>Unlimited, offline</td></tr>
-      <tr><td>35 animated companion characters</td><td>Included</td><td>Included</td></tr>
-      <tr><td>Custom routines &amp; adaptive reply tone</td><td>Included</td><td>Included</td></tr>
-      <tr><td>Windows PC cleaner &amp; health check</td><td>Included</td><td>Included</td></tr>
-      <tr><td>Android media &amp; reel scroll controls</td><td>Included</td><td>Included</td></tr>
-      <tr><td>Cloud AI chat (zero API keys needed)</td><td>—</td><td>40 chats / day</td></tr>
-      <tr><td>Cross-app screen agent steps</td><td>—</td><td>10 steps / day</td></tr>
-      <tr><td>Live global news briefings</td><td>—</td><td>5 briefings / day</td></tr>
-      <tr><td>Natural neural voice replies</td><td>—</td><td>20 replies / day</td></tr>
-      <tr><td>Interactive AI Tutor &amp; message drafts</td><td>—</td><td>Included</td></tr>
-      <tr><td>Active devices per license key</td><td>Unlimited local</td><td>Up to 3 devices</td></tr>
+      <tr><td>Built-in Companions</td><td>34 Web/Android + 27 PC</td><td>34 Web/Android + 27 PC</td></tr>
+      <tr><td>Custom Character Importer (IndexedDB)</td><td>Included (photo &amp; multi-pack)</td><td>Included (photo &amp; multi-pack)</td></tr>
+      <tr><td>Companion Studio (Soundscapes, 4-4-6 Breathing, Habits, Quick Kharcha, Sky Themes, Decor, Tic-Tac-Toe)</td><td>100% Offline Included</td><td>100% Offline Included</td></tr>
+      <tr><td>Focus HUD, Reminders, Notes, My Files Search &amp; Backup</td><td>100% Offline Included</td><td>100% Offline Included</td></tr>
+      <tr><td>12 UI Languages (incl. Arabic RTL), 16 STT Locales &amp; Hinglish</td><td>Included</td><td>Included</td></tr>
+      <tr><td>On-Device Local AI (<code>Qwen2.5-0.5B</code> WebGPU / Windows Ollama + Whisper)</td><td>Included</td><td>Included</td></tr>
+      <tr><td>Multi-Cloud AI Routing (Gemini, OpenAI GPT, Anthropic Claude)</td><td>—</td><td>${B.quota_chat} chats / day</td></tr>
+      <tr><td>Multimodal Vision &amp; Document Q&amp;A (Images, PDF, Code, CSV, <code>Ctrl+V</code>)</td><td>—</td><td>${B.quota_agent} agent/vision calls / day</td></tr>
+      <tr><td>Live Web Search Grounding, Citations &amp; Daily News</td><td>—</td><td>${B.quota_news} searches / day</td></tr>
+      <tr><td>Natural Neural Voice (<code>gemini-3.8-flash-lite-tts</code>)</td><td>—</td><td>${B.quota_tts} voice clips / day</td></tr>
+      <tr><td>Interactive Language Tutor (Beginner to Advanced)</td><td>—</td><td>Included</td></tr>
+      <tr><td>Activation &amp; Device Coverage</td><td>Zero account needed</td><td><code>EV-XXXX-XXXX-XXXX-XXXX</code> Key (3 devices)</td></tr>
     </tbody>
   </table>
 </div>
 
-<h2>How checkout &amp; activation work</h2>
+<h2>How EV Pro Key activation works</h2>
 <ol class="steps">
-  <li>Choose <strong>Get Monthly</strong> or <strong>Get Yearly</strong> above (or say <code>Buy Premium</code> inside the app).</li>
-  <li>Complete checkout securely via Razorpay—supporting international cards as well as UPI, domestic cards, and net banking.</li>
-  <li>Paste the instant license key into <b>Settings &rarr; Premium key</b> inside EarthVasi on up to 3 devices.</li>
+  <li>Choose <strong>Get Monthly</strong> (₹149 / $2.99) or <strong>Get Yearly</strong> (₹999 / $19.99) above.</li>
+  <li>Complete checkout via Razorpay (international cards, UPI, domestic cards, and net banking supported).</li>
+  <li>Copy your <code>EV-XXXX-XXXX-XXXX-XXXX</code> Pro Key into <b>Settings &rarr; AI &amp; App</b> on up to 3 Web, Android, or Windows devices.</li>
 </ol>
 
 <div class="callout">
-  <strong>No surprise auto-renewals:</strong> Monthly and yearly passes are one-time period payments unless explicitly noted at checkout. Review our <a href="/refund.html">Refund Policy</a> before purchasing.
+  <strong>Zero user-exposed API keys &middot; Local-first storage:</strong> Pro requests route through our encrypted server-side Multi-Cloud proxy. Monthly and yearly passes do not surprise-renew unless explicitly stated at checkout. See our <a href="/refund.html">Refund Policy</a>.
 </div>`
 });
 
 // 6. FAQ PAGE
 writePage('faq.html', {
-  title: 'FAQ – Offline AI, Privacy, Setup & Pricing | EarthVasi',
-  desc: 'Answers to frequent questions about EarthVasi: offline capabilities, privacy guarantees, Windows SmartScreen, Android APK setup, and Premium licenses.',
+  title: 'FAQ – Offline Core, Multi-Cloud AI, Platforms & EV Pro Keys | EarthVasi',
+  desc: 'Frequently asked questions about EarthVasi v4.24.0: 100% offline Free tier, WebGPU Qwen2.5, Windows Ollama, Multi-Cloud routing, Custom Characters, and EV Pro Keys.',
   crumbs: [['FAQ', '/faq.html']],
   prio: '0.75',
   ld: [{
@@ -781,10 +890,10 @@ writePage('faq.html', {
   body: `
 <div class="crumbs"><a href="/">Home</a> &rsaquo; FAQ</div>
 <h1>Frequently asked questions</h1>
-<p class="lead">Everything you need to know about running EarthVasi offline, installing on Windows and Android, and managing your data.</p>
+<p class="lead">Everything you need to know about EarthVasi v4.24.0 across Web/PWA, Android, and Windows PC.</p>
 
 <div class="search-bar">
-  <input type="search" class="input" data-faq-search placeholder="Search questions (e.g., offline, SmartScreen, refund)..." aria-label="Search FAQs">
+  <input type="search" class="input" data-faq-search placeholder="Search questions (e.g., offline, Qwen, Pro Key, Android, Ollama)..." aria-label="Search FAQs">
   <button type="button" class="btn btn-secondary btn-sm" data-faq-toggle-all>Expand all</button>
 </div>
 
@@ -795,8 +904,8 @@ ${faqAccordions(FAQS)}
 
 // 7. ABOUT PAGE
 writePage('about.html', {
-  title: 'About EarthVasi – Mission, Architecture & Maker Facts',
-  desc: 'Plain facts about EarthVasi: platforms, offline-first architecture, transparent pricing, privacy practices, and founder details.',
+  title: 'About EarthVasi v4.24.0 – Architecture, Platforms & Maker Facts',
+  desc: 'Verified product facts for EarthVasi v4.24.0: Zero-Owner-API Local Core + Multi-Cloud AI Proxy across Web/PWA, Android, and Windows PC.',
   crumbs: [['About', '/about.html']],
   prio: '0.8',
   ld: [ORG_LD, APP_LD],
@@ -806,31 +915,30 @@ writePage('about.html', {
 <div class="card about-brand">
   <img src="/logo.png" alt="Official EarthVasi logo" width="80" height="80">
   <div>
-    <h2 style="margin:0 0 6px;font-size:1.35rem">${esc(B.brand)}</h2>
-    <p style="margin:0">Offline-first personal AI assistant and animated screen companion for Windows and Android, built by ${esc(B.owner)} in India for users worldwide.</p>
+    <h2 style="margin:0 0 6px;font-size:1.35rem">${esc(B.brand)} v${esc(B.version || '4.24.0')}</h2>
+    <p style="margin:0">Interactive animated AI companion for Web/PWA, Android, and Windows PC—built on a Zero-Owner-API Local Core + Server-Side Multi-Cloud AI Proxy by ${esc(B.owner)} in India.</p>
   </div>
 </div>
 
 <h2>Key facts at a glance</h2>
 <div class="tw">
   <table>
-    <tr><th>Product</th><td>Desktop and Android personal assistant with 35 animated characters, offline productivity tools, and optional cloud AI automation.</td></tr>
-    <tr><th>Supported OS</th><td>Windows 10 / 11 (64-bit) and Android 8.0+.</td></tr>
-    <tr><th>Offline support</th><td>Reminders, notes, expense logs, routines, media controls, and Windows PC cleanup run 100% locally.</td></tr>
-    <tr><th>Pricing</th><td>Free offline tier ($0). Premium cloud tier ($${B.price_premium_monthly_usd}/mo or $${B.price_premium_yearly_usd}/yr; ₹${B.price_premium_monthly_inr}/mo or ₹${B.price_premium_yearly_inr}/yr).</td></tr>
-    <tr><th>Account requirement</th><td>Zero accounts or API keys required to start.</td></tr>
-    <tr><th>Data storage</th><td>Notes, memory, expenses, and preferences remain on your device.</td></tr>
-    <tr><th>Creator</th><td>${esc(B.owner)} (${esc(B.city)}, ${esc(B.country)})</td></tr>
-    <tr><th>Support contact</th><td><a href="mailto:${esc(B.email)}">${esc(B.email)}</a></td></tr>
+    <tr><th>Product</th><td>Living anime AI companion across Web/PWA, Android floating overlay, and Windows PC desktop pet (<code>anime-ai-pc</code>).</td></tr>
+    <tr><th>Companions</th><td>34 built-in characters (Web/Android), 27 desktop pets (Windows PC), plus Custom Character Importer saved in IndexedDB.</td></tr>
+    <tr><th>Offline Free Core</th><td>100% offline with 0 Cloud APIs: Companion Studio (Soundscapes, Breathing, Habits, Quick Kharcha, Sky Themes, Decor, Tic-Tac-Toe), Focus HUD, My Files search, plus optional Qwen2.5-0.5B WebGPU / Windows Ollama + Whisper.</td></tr>
+    <tr><th>Multi-Cloud Pro</th><td>Server-side routing across Google Gemini, OpenAI GPT, and Anthropic Claude, Vision/PDF Q&amp;A, Live Web Search citations, Language Tutor, and Neural Voice.</td></tr>
+    <tr><th>Pricing</th><td>Free: ₹0 / $0 forever. Premium: ₹${B.price_premium_monthly_inr}/mo ($${B.price_premium_monthly_usd}) or ₹${B.price_premium_yearly_inr}/yr ($${B.price_premium_yearly_usd}) via <code>EV-XXXX</code> Pro Key (up to 3 devices).</td></tr>
+    <tr><th>Languages</th><td>12 UI languages (including Arabic RTL), 16 Speech-to-Text locales, and Hinglish understanding.</td></tr>
+    <tr><th>Creator &amp; Support</th><td>${esc(B.owner)} (${esc(B.city)}, ${esc(B.country)}) &middot; <a href="mailto:${esc(B.email)}">${esc(B.email)}</a></td></tr>
     <tr><th>Updated</th><td>${esc(B.updated)}</td></tr>
   </table>
 </div>
 
 <h2>Clear boundaries</h2>
 <ul>
-  <li>EarthVasi is a productivity aid, not a substitute for professional medical, legal, or financial advice.</li>
+  <li>EarthVasi is a personal productivity and wellness aid, not a substitute for professional medical, legal, or financial advice.</li>
   <li>Message drafts are always reviewed and sent manually by you—never dispatched silently.</li>
-  <li>Automated screen actions depend on OS permissions you explicitly approve and can be stopped anytime.</li>
+  <li>Zero user-exposed API keys: notes, habits, expenses, and files remain stored locally on your device.</li>
 </ul>
 ${ctaBand()}`
 });
@@ -1038,10 +1146,10 @@ writePage('privacy.html', {
 <h1>Privacy Policy</h1>
 <p class="meta-line">Last updated: ${esc(B.updated)}</p>
 <p>${esc(B.owner)} ("we", "EarthVasi") develops the EarthVasi application ("the app"). This policy explains how the app and website handle data in accordance with India's Digital Personal Data Protection Act, 2023 and international privacy principles.</p>
-<h2>1. What stays on your device</h2>
-<p>Your conversations, memory, notes, expense logs, reminders, routines, personal profile preferences, indexed files, and settings are stored <b>exclusively on your phone or PC</b>. The app does not ask for or store external AI API keys. You can erase all local data anytime by clearing app data or uninstalling.</p>
-<h2>2. Premium cloud AI</h2>
-<p>The Free plan runs locally on your device and sends no chat content to external servers. With Premium, your prompt—and, when you invoke screen features, a screenshot or visible screen text—is transmitted over HTTPS to our server and forwarded to Google Gemini to generate the response. Our server enforces daily fair-use quotas without retaining your message or screen content. Google's terms apply to API processing. Natural neural voices may use text-to-speech providers such as Microsoft Edge TTS on PC.</p>
+<h2>1. What stays on your device (Zero-Owner-API Local Core)</h2>
+<p>Your conversations, memory, notes, Quick Kharcha expense logs, habits, room decor, reminders, routines, custom uploaded characters (IndexedDB), indexed files (My Files), and settings are stored <b>exclusively on your browser, phone, or PC</b>. The app does not ask for or store user API keys. You can erase all local data anytime by clearing app/browser data or uninstalling.</p>
+<h2>2. Premium Multi-Cloud AI Proxy</h2>
+<p>The Free plan runs locally on your device with 0 Cloud APIs and sends no chat content anywhere. With Premium (activated via an <code>EV-XXXX</code> Pro Key), your prompt—and, when you attach images/PDFs or invoke screen features, the attached content or active screen context—is transmitted over HTTPS to our server proxy and routed to supported providers (Google Gemini, OpenAI GPT, or Anthropic Claude) to produce your response. Our server enforces daily fair-use quotas without retaining your message, files, or screen content. Natural neural voices use <code>gemini-3.8-flash-lite-tts</code> or system TTS providers.</p>
 <h2>3. Permissions and why we ask</h2>
 <ul>
   <li><b>Microphone:</b> Used to capture voice commands when triggered.</li>
@@ -1218,17 +1326,17 @@ Sitemap: ${DOMAIN}/sitemap.xml
 fs.writeFileSync(path.join(OUT, 'robots.txt'), robotsTxt, 'utf-8');
 
 // llms.txt & llms-full.txt
-const llmsTxt = `# ${B.brand}
+const llmsTxt = `# ${B.brand} v${B.version || '4.24.0'}
 
-> ${B.brand} is an offline-first personal AI assistant with 35 animated characters for Windows 10/11 PCs and Android 8.0+ smartphones. Built by ${B.owner} for global users. Everyday utilities (reminders, notes, expense logs, custom routines, Windows temporary file cleaner, and Android media/scroll controls) run locally offline for $0 with zero account required. Optional Premium ($${B.price_premium_monthly_usd}/month or $${B.price_premium_yearly_usd}/year; ₹${B.price_premium_monthly_inr}/month or ₹${B.price_premium_yearly_inr}/year) adds managed cloud AI chat, live news, an AI study tutor, natural neural voice, message drafting, and cross-app screen control across up to 3 devices.
+> ${B.brand} is an interactive animated anime AI companion across Web/PWA, Android, and Windows PC (anime-ai-pc), built by ${B.owner}. Free ($0 / ₹0 forever) requires 0 Cloud APIs and runs 100% locally: 34 Web/Android + 27 PC companions, Custom Character Importer (IndexedDB), Companion Studio (Web Audio Soundscapes, 4-4-6 Breathing, Habits & Hydration, Quick Kharcha Expense Tracker, 5 Sky Themes, 8 Room Decor items, Tic-Tac-Toe), Focus HUD, My Files search, 12 UI languages (including Arabic RTL & Hinglish), 16 STT locales, plus optional Qwen2.5-0.5B WebGPU/WASM and Windows Whisper + Ollama (gemma2:2b). Optional Premium (₹${B.price_premium_monthly_inr}/month or ₹${B.price_premium_yearly_inr}/year; $${B.price_premium_monthly_usd}/month or $${B.price_premium_yearly_usd}/year via EV-XXXX Pro Key) unlocks server-side Multi-Cloud AI routing (Google Gemini, OpenAI GPT, Anthropic Claude), Vision/PDF Q&A, Live Web Search citations, Language Tutor, and Neural Voice across up to 3 devices (${B.quota_chat} chats, ${B.quota_agent} agent/vision calls, ${B.quota_news} live news searches, ${B.quota_tts} neural TTS clips daily).
 
 ## Core Pages
-- [Home](${DOMAIN}/): Overview, interactive voice command explorer, live companion stage, and architecture
-- [Features](${DOMAIN}/features.html): Complete breakdown of Free offline utilities and Premium cloud automation
-- [Characters](${DOMAIN}/characters.html): Preview featured animated desktop and mobile companions
-- [Pricing](${DOMAIN}/pricing.html): USD and INR pricing, daily quotas, and multi-device licensing
-- [Download](${DOMAIN}/download.html): Installers and step-by-step setup for Windows and Android
-- [FAQ](${DOMAIN}/faq.html): Answers on offline mode, privacy, SmartScreen, and Android Accessibility
+- [Home](${DOMAIN}/): Unified v4.24.0 ecosystem, Companion Studio, Multi-Cloud AI showcase, and interactive stage
+- [Features](${DOMAIN}/features.html): Full breakdown of Web/PWA, Android, Windows PC, Companion Studio, 12 languages, and Pro AI
+- [Characters](${DOMAIN}/characters.html): 34 Web/Android + 27 PC companions and Custom Character Photo Pack Importer
+- [Pricing](${DOMAIN}/pricing.html): ₹0 Offline Free vs ₹149/mo ($2.99) or ₹999/yr ($19.99) EV Pro Key comparison
+- [Download](${DOMAIN}/download.html): Web App / PWA launch, Windows PC (anime-ai-pc), and Android APK setup
+- [FAQ](${DOMAIN}/faq.html): Answers on 0-API Free core, WebGPU Qwen2.5, Ollama, Multi-Cloud routing, and privacy
 - [About](${DOMAIN}/about.html): Verified product facts and creator details
 - [Privacy Policy](${DOMAIN}/privacy.html), [Terms of Service](${DOMAIN}/terms.html), [Refund Policy](${DOMAIN}/refund.html)
 
@@ -1255,7 +1363,7 @@ fs.writeFileSync(
   JSON.stringify({
     name: B.brand,
     short_name: B.brand,
-    description: 'Offline-first personal AI assistant and animated companion for Windows and Android.',
+    description: 'Interactive anime AI companion for Web/PWA, Android, and Windows PC — 100% offline free core + Multi-Cloud AI Pro.',
     start_url: '/',
     display: 'browser',
     background_color: '#f8fafc',

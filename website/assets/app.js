@@ -124,12 +124,12 @@
 
   const PRICING = {
     usd: {
-      monthly: { val: '$4.99', unit: '/ month', note: 'Billed at international card checkout · Or $39 / year (save 35%)' },
-      yearly: { val: '$39', unit: '/ year', note: 'Save 35% vs monthly · Covers up to 3 personal devices' }
+      monthly: { val: '$2.99', unit: '/ month', note: 'Activated via EV-XXXX Pro Key · Or $19.99 / year (save 44%)' },
+      yearly: { val: '$19.99', unit: '/ year', note: 'Save 44% vs monthly · Multi-Cloud AI across up to 3 devices' }
     },
     inr: {
-      monthly: { val: '₹399', unit: '/ month', note: 'UPI, cards & net banking via Razorpay · Or ₹2,999 / year (save 37%)' },
-      yearly: { val: '₹2,999', unit: '/ year', note: 'Save 37% vs monthly · Covers up to 3 personal devices' }
+      monthly: { val: '₹149', unit: '/ month', note: 'UPI, cards & net banking · Or ₹999 / year (save 44%)' },
+      yearly: { val: '₹999', unit: '/ year', note: 'Save 44% vs monthly · Multi-Cloud AI across up to 3 devices' }
     }
   };
 
@@ -163,18 +163,23 @@
     });
   });
 
-  // 7. Download OS tab switcher
+  // 7. Download platform tab switcher (Web/PWA, Windows, Android)
   const osTabs = document.querySelectorAll('[data-os-tab]');
   const osPanels = document.querySelectorAll('[data-os-panel]');
   if (osTabs.length && osPanels.length) {
     function selectOs(os) {
+      const hasTab = Array.from(osTabs).some((t) => t.getAttribute('data-os-tab') === os);
+      if (!hasTab) return;
       osTabs.forEach((t) => t.setAttribute('aria-pressed', String(t.getAttribute('data-os-tab') === os)));
       osPanels.forEach((p) => p.classList.toggle('hidden', p.getAttribute('data-os-panel') !== os));
     }
     osTabs.forEach((tab) => {
       tab.addEventListener('click', () => selectOs(tab.getAttribute('data-os-tab')));
     });
-    if (/Android/i.test(navigator.userAgent)) {
+    const hash = window.location.hash.replace('#', '');
+    if (hash === 'web' || hash === 'windows' || hash === 'android') {
+      selectOs(hash);
+    } else if (/Android/i.test(navigator.userAgent)) {
       selectOs('android');
     }
   }
