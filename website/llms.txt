@@ -1,14 +1,14 @@
-# EarthVasi
+# EarthVasi v4.24.0
 
-> EarthVasi is an offline-first personal AI assistant with 35 animated characters for Windows 10/11 PCs and Android 8.0+ smartphones. Built by Suraj Kumar for global users. Everyday utilities (reminders, notes, expense logs, custom routines, Windows temporary file cleaner, and Android media/scroll controls) run locally offline for $0 with zero account required. Optional Premium ($4.99/month or $39/year; ₹399/month or ₹2999/year) adds managed cloud AI chat, live news, an AI study tutor, natural neural voice, message drafting, and cross-app screen control across up to 3 devices.
+> EarthVasi is an interactive animated anime AI companion across Web/PWA, Android, and Windows PC (anime-ai-pc), built by Suraj Kumar. Free ($0 / ₹0 forever) requires 0 Cloud APIs and runs 100% locally: 34 Web/Android + 27 PC companions, Custom Character Importer (IndexedDB), Companion Studio (Web Audio Soundscapes, 4-4-6 Breathing, Habits & Hydration, Quick Kharcha Expense Tracker, 5 Sky Themes, 8 Room Decor items, Tic-Tac-Toe), Focus HUD, My Files search, 12 UI languages (including Arabic RTL & Hinglish), 16 STT locales, plus optional Qwen2.5-0.5B WebGPU/WASM and Windows Whisper + Ollama (gemma2:2b). Optional Premium (₹149/month or ₹999/year; $2.99/month or $19.99/year via EV-XXXX Pro Key) unlocks server-side Multi-Cloud AI routing (Google Gemini, OpenAI GPT, Anthropic Claude), Vision/PDF Q&A, Live Web Search citations, Language Tutor, and Neural Voice across up to 3 devices (120 chats, 60 agent/vision calls, 30 live news searches, 60 neural TTS clips daily).
 
 ## Core Pages
-- [Home](https://www.earthvasi.com/): Overview, interactive voice command explorer, live companion stage, and architecture
-- [Features](https://www.earthvasi.com/features.html): Complete breakdown of Free offline utilities and Premium cloud automation
-- [Characters](https://www.earthvasi.com/characters.html): Preview featured animated desktop and mobile companions
-- [Pricing](https://www.earthvasi.com/pricing.html): USD and INR pricing, daily quotas, and multi-device licensing
-- [Download](https://www.earthvasi.com/download.html): Installers and step-by-step setup for Windows and Android
-- [FAQ](https://www.earthvasi.com/faq.html): Answers on offline mode, privacy, SmartScreen, and Android Accessibility
+- [Home](https://www.earthvasi.com/): Unified v4.24.0 ecosystem, Companion Studio, Multi-Cloud AI showcase, and interactive stage
+- [Features](https://www.earthvasi.com/features.html): Full breakdown of Web/PWA, Android, Windows PC, Companion Studio, 12 languages, and Pro AI
+- [Characters](https://www.earthvasi.com/characters.html): 34 Web/Android + 27 PC companions and Custom Character Photo Pack Importer
+- [Pricing](https://www.earthvasi.com/pricing.html): ₹0 Offline Free vs ₹149/mo ($2.99) or ₹999/yr ($19.99) EV Pro Key comparison
+- [Download](https://www.earthvasi.com/download.html): Web App / PWA launch, Windows PC (anime-ai-pc), and Android APK setup
+- [FAQ](https://www.earthvasi.com/faq.html): Answers on 0-API Free core, WebGPU Qwen2.5, Ollama, Multi-Cloud routing, and privacy
 - [About](https://www.earthvasi.com/about.html): Verified product facts and creator details
 - [Privacy Policy](https://www.earthvasi.com/privacy.html), [Terms of Service](https://www.earthvasi.com/terms.html), [Refund Policy](https://www.earthvasi.com/refund.html)
 
@@ -24,7 +24,7 @@
 - [Android Accessibility Permission Explained: Is It Safe?](https://www.earthvasi.com/blog/android-accessibility-permission-explained/): Learn what Android Accessibility permission allows an assistant to do, why Android warns you, and how to review or disable it anytime.
 - [How to Clean a Slow Windows PC: 8 Safe Steps](https://www.earthvasi.com/blog/how-to-clean-a-slow-windows-pc/): Speed up a sluggish Windows 10 or Windows 11 PC safely without risky registry cleaners: temp files, startup apps, storage, updates, and diagnostics.
 - [AI Tutor for Students: How to Study Smarter and Faster](https://www.earthvasi.com/blog/ai-tutor-for-students/): Use an AI tutor effectively for concept breakdowns, active recall quizzes, essay feedback, and language practice without hurting real learning.
-- [Free vs Premium AI Assistant: What You Get and When to Upgrade](https://www.earthvasi.com/blog/free-vs-premium-ai-assistant/): An honest comparison of EarthVasi Free (offline-first) and Premium ($4.99/mo or $39/yr)—features, daily quotas, and who should stay Free.
+- [Free vs Premium AI Assistant: What You Get and When to Upgrade](https://www.earthvasi.com/blog/free-vs-premium-ai-assistant/): An honest comparison of EarthVasi v4.24.0 Free (100% offline core, $0) and Premium ($2.99/mo or $19.99/yr; ₹149/mo or ₹999/yr) across Web, Android, and PC.
 - [AI Assistant Privacy Checklist: 8 Questions Before You Install](https://www.earthvasi.com/blog/ai-assistant-privacy-checklist/): Eight practical privacy checks before installing any AI assistant app: permissions, local vs cloud storage, accounts, payments, and data deletion.
 
 ## Contact

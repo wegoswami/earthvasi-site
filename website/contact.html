@@ -9,8 +9,11 @@
 <link rel="alternate" type="application/rss+xml" title="EarthVasi Blog RSS" href="/feed.xml">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="theme-color" content="#0f766e">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/logo.png" type="image/png" sizes="200x200">
+<link rel="shortcut icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" sizes="200x200" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:logo" content="https://www.earthvasi.com/logo.png">
 <meta property="og:title" content="Contact &amp; Support | EarthVasi">
 <meta property="og:description" content="Reach EarthVasi support for license help, billing issues, bug reports, or privacy requests.">
 <meta property="og:type" content="website">
@@ -37,7 +40,7 @@
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54XXCND9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>EarthVasi</span></a>
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.png" alt="EarthVasi" width="32" height="32"><span>EarthVasi</span></a>
     <nav class="top-nav" aria-label="Main navigation"><a href="/features.html">Features</a><a href="/characters.html">Characters</a><a href="/pricing.html">Pricing</a><a href="/blog/">Blog</a><a href="/faq.html">FAQ</a></nav>
     <div class="top-cta">
       <a class="btn btn-primary btn-sm" href="/download.html">Download Free</a>
@@ -93,8 +96,8 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <h4>EarthVasi</h4>
-        <p>Offline-first personal AI assistant and animated desktop companion for Windows and Android.</p>
+        <a class="footer-brand" href="/"><img class="brand-logo" src="/logo.png" alt="EarthVasi" width="32" height="32"><span>EarthVasi</span></a>
+        <p>Interactive anime AI companion for Web/PWA, Android, and Windows PC. 100% offline free core + Multi-Cloud AI Pro.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -109,6 +112,7 @@
         <a href="/blog/voice-commands-list/">Voice Commands</a>
         <a href="/faq.html">FAQ</a>
         <a href="/about.html">About</a>
+        <a href="https://www.instagram.com/earthvasee/" target="_blank" rel="noopener">Instagram (@earthvasee)</a>
       </div>
       <div>
         <h4>Legal &amp; Support</h4>
@@ -129,6 +133,69 @@
     </div>
   </div>
 </footer>
+
+<aside class="floating-cta" data-floating-cta aria-label="Quick download and Pro access">
+  <img src="/logo.png" alt="EarthVasi" width="34" height="34">
+  <div class="floating-cta-copy">
+    <strong>EarthVasi v4.24.0</strong>
+    <span>Free Offline Core &middot; Pro from $2.99/mo</span>
+  </div>
+  <a class="btn btn-secondary btn-sm" href="/download.html">Download Free</a>
+  <button type="button" class="btn btn-primary btn-sm" data-open-purchase="monthly">Buy Pro Key</button>
+  <button type="button" class="floating-close" data-floating-dismiss aria-label="Dismiss bar">&times;</button>
+</aside>
+
+<div class="purchase-backdrop hidden" data-purchase-modal role="dialog" aria-modal="true" aria-labelledby="purchase-modal-title">
+  <div class="purchase-window">
+    <div class="purchase-head">
+      <div class="purchase-brand">
+        <img src="/logo.png" alt="EarthVasi" width="40" height="40">
+        <div>
+          <h2 id="purchase-modal-title" style="margin:0;font-size:1.2rem">Unlock EarthVasi Pro</h2>
+          <p style="margin:2px 0 0;font-size:0.8125rem;color:var(--muted)" data-modal-plan-label>EV Pro Key &middot; Monthly Pass (Up to 3 Devices)</p>
+        </div>
+      </div>
+      <button type="button" class="purchase-close" data-close-purchase aria-label="Close purchase window">&times;</button>
+    </div>
+
+    <div class="search-bar" style="justify-content:space-between;margin:16px 0 12px">
+      <div class="segmented" role="group" aria-label="Modal billing cycle">
+        <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-billing="yearly" aria-pressed="false">Yearly (-44%)</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Modal currency">
+        <button type="button" data-currency="usd" aria-pressed="true">USD ($)</button>
+        <button type="button" data-currency="inr" aria-pressed="false">INR (₹)</button>
+      </div>
+    </div>
+
+    <div class="purchase-summary">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+        <span style="font-weight:600">Total due today</span>
+        <strong style="font-size:1.4rem;font-family:var(--font-display)" data-modal-price>$2.99 / month</strong>
+      </div>
+      <ul class="check-list" style="margin:4px 0 0">
+        <li>Multi-Cloud Routing: Google Gemini, OpenAI GPT &amp; Anthropic Claude</li>
+        <li>120 chats, 60 vision/PDF calls, 30 live searches &amp; 60 neural voices/day</li>
+        <li>Instant <code>EV-XXXX-XXXX-XXXX-XXXX</code> key delivery for up to 3 devices</li>
+      </ul>
+    </div>
+
+    <form data-purchase-form style="display:grid;gap:12px">
+      <div>
+        <label for="buy-email" style="display:block;font-size:0.875rem;font-weight:600;margin-bottom:6px">Email for EV Pro Key delivery (optional)</label>
+        <input id="buy-email" name="buy_email" type="email" class="input" style="max-width:100%" placeholder="you@example.com">
+      </div>
+      <div class="btn-row" style="margin:4px 0 0">
+        <button type="submit" class="btn btn-primary" style="flex:1" data-modal-checkout>Continue to Checkout ($2.99)</button>
+        <a class="btn btn-secondary" href="/download.html">Start Free ($0)</a>
+      </div>
+      <p data-purchase-status style="margin:0;font-size:0.8125rem;color:var(--muted)">Processed via Razorpay (UPI, international cards, net banking) with zero hidden auto-renewals.</p>
+    </form>
+  </div>
+</div>
+
 <script src="/assets/app.js" defer></script>
+
 </body>
 </html>

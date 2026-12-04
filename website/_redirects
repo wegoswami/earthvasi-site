@@ -20,3 +20,5 @@
 /guides/ /blog/ 301
 /guides /blog/ 301
 /og.png /og.jpg 301
+/favicon.ico /logo.png 301
+/favicon.svg /logo.png 301

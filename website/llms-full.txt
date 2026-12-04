@@ -1,16 +1,16 @@
 # EarthVasi — Complete Product Reference
 
-# EarthVasi
+# EarthVasi v4.24.0
 
-> EarthVasi is an offline-first personal AI assistant with 35 animated characters for Windows 10/11 PCs and Android 8.0+ smartphones. Built by Suraj Kumar for global users. Everyday utilities (reminders, notes, expense logs, custom routines, Windows temporary file cleaner, and Android media/scroll controls) run locally offline for $0 with zero account required. Optional Premium ($4.99/month or $39/year; ₹399/month or ₹2999/year) adds managed cloud AI chat, live news, an AI study tutor, natural neural voice, message drafting, and cross-app screen control across up to 3 devices.
+> EarthVasi is an interactive animated anime AI companion across Web/PWA, Android, and Windows PC (anime-ai-pc), built by Suraj Kumar. Free ($0 / ₹0 forever) requires 0 Cloud APIs and runs 100% locally: 34 Web/Android + 27 PC companions, Custom Character Importer (IndexedDB), Companion Studio (Web Audio Soundscapes, 4-4-6 Breathing, Habits & Hydration, Quick Kharcha Expense Tracker, 5 Sky Themes, 8 Room Decor items, Tic-Tac-Toe), Focus HUD, My Files search, 12 UI languages (including Arabic RTL & Hinglish), 16 STT locales, plus optional Qwen2.5-0.5B WebGPU/WASM and Windows Whisper + Ollama (gemma2:2b). Optional Premium (₹149/month or ₹999/year; $2.99/month or $19.99/year via EV-XXXX Pro Key) unlocks server-side Multi-Cloud AI routing (Google Gemini, OpenAI GPT, Anthropic Claude), Vision/PDF Q&A, Live Web Search citations, Language Tutor, and Neural Voice across up to 3 devices (120 chats, 60 agent/vision calls, 30 live news searches, 60 neural TTS clips daily).
 
 ## Core Pages
-- [Home](https://www.earthvasi.com/): Overview, interactive voice command explorer, live companion stage, and architecture
-- [Features](https://www.earthvasi.com/features.html): Complete breakdown of Free offline utilities and Premium cloud automation
-- [Characters](https://www.earthvasi.com/characters.html): Preview featured animated desktop and mobile companions
-- [Pricing](https://www.earthvasi.com/pricing.html): USD and INR pricing, daily quotas, and multi-device licensing
-- [Download](https://www.earthvasi.com/download.html): Installers and step-by-step setup for Windows and Android
-- [FAQ](https://www.earthvasi.com/faq.html): Answers on offline mode, privacy, SmartScreen, and Android Accessibility
+- [Home](https://www.earthvasi.com/): Unified v4.24.0 ecosystem, Companion Studio, Multi-Cloud AI showcase, and interactive stage
+- [Features](https://www.earthvasi.com/features.html): Full breakdown of Web/PWA, Android, Windows PC, Companion Studio, 12 languages, and Pro AI
+- [Characters](https://www.earthvasi.com/characters.html): 34 Web/Android + 27 PC companions and Custom Character Photo Pack Importer
+- [Pricing](https://www.earthvasi.com/pricing.html): ₹0 Offline Free vs ₹149/mo ($2.99) or ₹999/yr ($19.99) EV Pro Key comparison
+- [Download](https://www.earthvasi.com/download.html): Web App / PWA launch, Windows PC (anime-ai-pc), and Android APK setup
+- [FAQ](https://www.earthvasi.com/faq.html): Answers on 0-API Free core, WebGPU Qwen2.5, Ollama, Multi-Cloud routing, and privacy
 - [About](https://www.earthvasi.com/about.html): Verified product facts and creator details
 - [Privacy Policy](https://www.earthvasi.com/privacy.html), [Terms of Service](https://www.earthvasi.com/terms.html), [Refund Policy](https://www.earthvasi.com/refund.html)
 
@@ -26,7 +26,7 @@
 - [Android Accessibility Permission Explained: Is It Safe?](https://www.earthvasi.com/blog/android-accessibility-permission-explained/): Learn what Android Accessibility permission allows an assistant to do, why Android warns you, and how to review or disable it anytime.
 - [How to Clean a Slow Windows PC: 8 Safe Steps](https://www.earthvasi.com/blog/how-to-clean-a-slow-windows-pc/): Speed up a sluggish Windows 10 or Windows 11 PC safely without risky registry cleaners: temp files, startup apps, storage, updates, and diagnostics.
 - [AI Tutor for Students: How to Study Smarter and Faster](https://www.earthvasi.com/blog/ai-tutor-for-students/): Use an AI tutor effectively for concept breakdowns, active recall quizzes, essay feedback, and language practice without hurting real learning.
-- [Free vs Premium AI Assistant: What You Get and When to Upgrade](https://www.earthvasi.com/blog/free-vs-premium-ai-assistant/): An honest comparison of EarthVasi Free (offline-first) and Premium ($4.99/mo or $39/yr)—features, daily quotas, and who should stay Free.
+- [Free vs Premium AI Assistant: What You Get and When to Upgrade](https://www.earthvasi.com/blog/free-vs-premium-ai-assistant/): An honest comparison of EarthVasi v4.24.0 Free (100% offline core, $0) and Premium ($2.99/mo or $19.99/yr; ₹149/mo or ₹999/yr) across Web, Android, and PC.
 - [AI Assistant Privacy Checklist: 8 Questions Before You Install](https://www.earthvasi.com/blog/ai-assistant-privacy-checklist/): Eight practical privacy checks before installing any AI assistant app: permissions, local vs cloud storage, accounts, payments, and data deletion.
 
 ## Contact
@@ -34,32 +34,32 @@ support@earthvasi.com
 
 
 ## Frequently Asked Questions
-### Is EarthVasi really free to use?
-Yes. The Free plan costs $0 and runs offline on your hardware: reminders, notes, daily expense tracking, custom routines, Windows PC cleanup, and all 35 animated characters. Premium ($4.99/month or $39/year; ₹399/month or ₹2999/year) adds cloud AI chat, live news, AI tutor, screen control, and natural voice.
+### Is EarthVasi Free really 100% offline with zero Cloud APIs?
+Yes. The Free plan ($0 / ₹0 forever) requires zero cloud APIs and zero accounts. All 34 Web/Android companions (27 on Windows PC), Custom Character Importer, Companion Studio (Soundscapes, 4-4-6 Breathing, Habits, Quick Kharcha, Sky Themes, Room Decor, Tic-Tac-Toe), Focus HUD, My Files search, and optional local AI (Qwen2.5-0.5B WebGPU / Windows Ollama + Whisper) run locally on your device. Premium ($2.99/month or $19.99/year; ₹149/month or ₹999/year) adds server-side Multi-Cloud AI routing across Gemini, OpenAI GPT, and Anthropic Claude.
 
-### Does it work without an internet connection?
-Yes. Everyday utilities—reminders, notes, expenses, routines, media controls, and PC cleanup—execute locally without internet. Cloud AI chat, live news, and natural neural voices are part of Premium and require connectivity.
+### Which platforms does EarthVasi v4.24.0 support?
+EarthVasi runs across three unified platforms: (1) Web App / Installable PWA in Chrome, Edge, and Safari with Service Worker v4.24.0 offline caching and optional WebGPU/WASM Qwen2.5-0.5B AI; (2) Android App with a floating overlay pet, boot auto-start, call/screen awareness, and cache booster; and (3) Windows PC Desktop Pet (anime-ai-pc) that walks across your taskbar, sits on active windows, tracks an activity journal, and supports Whisper + Ollama.
 
-### Do I need to create an account or paste OpenAI/Gemini API keys?
-No. The Free edition requires zero sign-up. Premium provides managed AI access with zero third-party API keys to configure.
+### How does Multi-Cloud AI routing work in Premium?
+Instead of locking you to a single AI provider or asking you to expose API keys, EarthVasi Pro routes requests server-side across Google Gemini, OpenAI GPT, and Anthropic Claude with automatic fallback and live provider status badges in Settings → AI & App.
+
+### Can I upload my own character photo or custom pack?
+Yes, for free. The Custom Character Importer lets you upload any JPG, PNG, WEBP, GIF, or HEIC photo—or a multi-expression photo pack—with automatic background removal or rounded sticker framing, saved locally in IndexedDB.
+
+### What languages and voice modes are supported?
+EarthVasi supports 12 UI languages (English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Spanish, Arabic RTL, French, Portuguese, and Indonesian), 16 Speech-to-Text locales, natural Hinglish voice & text commands, hands-free Conversation Mode, and optional offline Whisper/browser TTS or Premium Neural Voice.
+
+### How does on-device local AI work without internet?
+In the Web/PWA edition, you can optionally cache Qwen2.5-0.5B-Instruct (4-bit via WebGPU/WASM in a browser Web Worker, ~400 MB one-time download). On Windows PC, anime-ai-pc integrates directly with local Whisper STT and Ollama (gemma2:2b).
+
+### How do I activate Premium with an EV Pro Key?
+After checkout, you receive an EV-XXXX-XXXX-XXXX-XXXX Pro Key. Paste it in Settings → AI & App to unlock Multi-Cloud AI, Multimodal Vision/PDF Q&A, Live Web Search citations, Language Tutor, and Neural Voice across up to 3 personal devices—zero API keys needed.
 
 ### How is my personal data kept private?
-Your memory, notes, reminders, expenses, and settings stay stored locally on your device. When you use Premium cloud features, only the prompt (or active screen context you request) is sent over HTTPS to generate a reply, without storing your chat logs. Read the full Privacy Policy for details.
+Zero-Owner-API Local Core means notes, memory, habits, Quick Kharcha logs, custom characters, and My Files indexes stay locally on your device (IndexedDB / local storage). Only explicit Premium cloud prompts or attached files pass over HTTPS through our proxy without retaining chat logs. Read the full Privacy Policy.
 
-### How do I install EarthVasi on Android?
-Download the APK from the Download page, open it on Android 8.0 or newer, and approve "Install from this source" when prompted. Optional Accessibility access is only needed if you want hands-free scrolling or cross-app screen actions.
-
-### Windows Defender SmartScreen shows "unknown publisher." Is it safe?
-Newly released desktop installers without a paid EV code-signing certificate trigger SmartScreen warnings. Always download exclusively from earthvasi.com, then select "More info" followed by "Run anyway."
-
-### Is EarthVasi available on Google Play or Microsoft Store?
-Direct downloads are hosted right here on earthvasi.com for fast updates. Future store listings will be announced on the Download page.
-
-### How many devices does one Premium license cover?
-One Premium license key activates across up to 3 of your personal Windows or Android devices.
-
-### How does optional call recording work?
-Call recording is an optional Premium feature that stays completely off unless you manually turn it on. Recordings stay on your device, and you are responsible for following local consent laws.
+### How do I install on Android, Windows, or Web PWA?
+Launch the Web App directly in Chrome, Edge, or Safari and click Install App for PWA mode. On Android 8.0+, install the APK from the Download page. On Windows 10/11, run the anime-ai-pc package (click More info → Run anyway if SmartScreen prompts for new independent software).
 
 ### What is your refund policy?
-Because the Free tier lets you test the app before purchasing and Premium keys deliver instantly, purchases are final. Duplicate charges, failed-debit payments, or undelivered keys are promptly resolved—see the Refund Policy.
+Because the Free edition lets you test everything offline first and EV Pro Keys deliver instantaneously, purchases are final. Duplicate charges or undelivered keys are promptly fixed—see our Refund Policy.

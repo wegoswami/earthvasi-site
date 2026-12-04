@@ -1,16 +1,23 @@
 {
   "name": "EarthVasi",
   "short_name": "EarthVasi",
-  "description": "Offline-first personal AI assistant and animated companion for Windows and Android.",
+  "description": "Interactive anime AI companion for Web/PWA, Android, and Windows PC — 100% offline free core + Multi-Cloud AI Pro.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f8fafc",
   "theme_color": "#0f766e",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "/logo.png",
+      "sizes": "200x200",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "200x200",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

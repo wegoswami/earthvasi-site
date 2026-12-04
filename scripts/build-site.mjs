@@ -9,6 +9,28 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'website');
 const B = JSON.parse(fs.readFileSync(path.join(ROOT, 'business.json'), 'utf-8'));
 
+// Bundle self-hosted Three.js ESM vendor modules into ./website/assets/vendor/three
+const VENDOR_THREE_DIR = path.join(OUT, 'assets', 'vendor', 'three');
+fs.mkdirSync(VENDOR_THREE_DIR, { recursive: true });
+const threeBuildDir = path.join(ROOT, 'node_modules', 'three', 'build');
+const threeJsmDir = path.join(ROOT, 'node_modules', 'three', 'examples', 'jsm');
+if (fs.existsSync(threeBuildDir)) {
+  fs.copyFileSync(path.join(threeBuildDir, 'three.module.js'), path.join(VENDOR_THREE_DIR, 'three.module.js'));
+  fs.copyFileSync(path.join(threeBuildDir, 'three.core.js'), path.join(VENDOR_THREE_DIR, 'three.core.js'));
+  const addons = [
+    ['controls/OrbitControls.js', 'OrbitControls.js'],
+    ['environments/RoomEnvironment.js', 'RoomEnvironment.js'],
+    ['lights/RectAreaLightUniformsLib.js', 'RectAreaLightUniformsLib.js']
+  ];
+  for (const [srcRel, dstName] of addons) {
+    const srcPath = path.join(threeJsmDir, srcRel);
+    if (fs.existsSync(srcPath)) {
+      const code = fs.readFileSync(srcPath, 'utf-8').replace(/from\s+['"]three['"]/g, "from './three.module.js'");
+      fs.writeFileSync(path.join(VENDOR_THREE_DIR, dstName), code, 'utf-8');
+    }
+  }
+}
+
 const DOMAIN = B.domain.replace(/\/$/, '');
 const TODAY = '2026-12-04';
 const SITEMAP_URLS = [];
@@ -36,7 +58,7 @@ const ORG_LD = {
   url: `${DOMAIN}/`,
   logo: `${DOMAIN}/logo.png`,
   email: B.email,
-  sameAs: ['https://github.com/wegoswami'],
+  sameAs: ['https://github.com/wegoswami', 'https://www.instagram.com/earthvasee/'],
   founder: { '@type': 'Person', name: B.owner },
   address: {
     '@type': 'PostalAddress',
@@ -67,6 +89,7 @@ const APP_LD = {
   operatingSystem: 'Web, PWA, Windows 10, Windows 11, Android 8.0+',
   description: 'An interactive animated anime AI companion for Web/PWA, Android, and Windows PC. Runs 100% offline productivity & Companion Studio tools free with 0 Cloud APIs, plus optional Multi-Cloud AI Pro across Gemini, OpenAI, and Claude.',
   softwareVersion: B.version || '4.24.0',
+  image: `${DOMAIN}/logo.png`,
   featureList: [
     '34 built-in Web/Android companions + 27 Windows desktop pets',
     'Custom Character Importer (photo & multi-expression pack in IndexedDB)',
@@ -110,10 +133,11 @@ function buildHead({ title, desc, canonical, ogType = 'website', ld = [], noinde
 <link rel="alternate" type="application/rss+xml" title="EarthVasi Blog RSS" href="/feed.xml">
 <meta name="robots" content="${robots}">
 <meta name="theme-color" content="#0f766e">
-<link rel="icon" href="/logo.png" type="image/png">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/logo.png">
+<link rel="icon" href="/logo.png" type="image/png" sizes="200x200">
+<link rel="shortcut icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" sizes="200x200" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:logo" content="${DOMAIN}/logo.png">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="${ogType}">
@@ -161,7 +185,7 @@ function buildHeader(activePath) {
 </header>`;
 }
 
-function buildFooter() {
+function buildFooter(has3d = false) {
   return `<footer class="f">
   <div class="wrap">
     <div class="cols">
@@ -182,6 +206,7 @@ function buildFooter() {
         <a href="/blog/voice-commands-list/">Voice Commands</a>
         <a href="/faq.html">FAQ</a>
         <a href="/about.html">About</a>
+        <a href="https://www.instagram.com/earthvasee/" target="_blank" rel="noopener">Instagram (@earthvasee)</a>
       </div>
       <div>
         <h4>Legal &amp; Support</h4>
@@ -202,12 +227,75 @@ function buildFooter() {
     </div>
   </div>
 </footer>
+
+<aside class="floating-cta" data-floating-cta aria-label="Quick download and Pro access">
+  <img src="/logo.png" alt="EarthVasi" width="34" height="34">
+  <div class="floating-cta-copy">
+    <strong>EarthVasi v4.24.0</strong>
+    <span>Free Offline Core &middot; Pro from $2.99/mo</span>
+  </div>
+  <a class="btn btn-secondary btn-sm" href="/download.html">Download Free</a>
+  <button type="button" class="btn btn-primary btn-sm" data-open-purchase="monthly">Buy Pro Key</button>
+  <button type="button" class="floating-close" data-floating-dismiss aria-label="Dismiss bar">&times;</button>
+</aside>
+
+<div class="purchase-backdrop hidden" data-purchase-modal role="dialog" aria-modal="true" aria-labelledby="purchase-modal-title">
+  <div class="purchase-window">
+    <div class="purchase-head">
+      <div class="purchase-brand">
+        <img src="/logo.png" alt="EarthVasi" width="40" height="40">
+        <div>
+          <h2 id="purchase-modal-title" style="margin:0;font-size:1.2rem">Unlock EarthVasi Pro</h2>
+          <p style="margin:2px 0 0;font-size:0.8125rem;color:var(--muted)" data-modal-plan-label>EV Pro Key &middot; Monthly Pass (Up to 3 Devices)</p>
+        </div>
+      </div>
+      <button type="button" class="purchase-close" data-close-purchase aria-label="Close purchase window">&times;</button>
+    </div>
+
+    <div class="search-bar" style="justify-content:space-between;margin:16px 0 12px">
+      <div class="segmented" role="group" aria-label="Modal billing cycle">
+        <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-billing="yearly" aria-pressed="false">Yearly (-44%)</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Modal currency">
+        <button type="button" data-currency="usd" aria-pressed="true">USD ($)</button>
+        <button type="button" data-currency="inr" aria-pressed="false">INR (₹)</button>
+      </div>
+    </div>
+
+    <div class="purchase-summary">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+        <span style="font-weight:600">Total due today</span>
+        <strong style="font-size:1.4rem;font-family:var(--font-display)" data-modal-price>$2.99 / month</strong>
+      </div>
+      <ul class="check-list" style="margin:4px 0 0">
+        <li>Multi-Cloud Routing: Google Gemini, OpenAI GPT &amp; Anthropic Claude</li>
+        <li>${B.quota_chat} chats, ${B.quota_agent} vision/PDF calls, ${B.quota_news} live searches &amp; ${B.quota_tts} neural voices/day</li>
+        <li>Instant <code>EV-XXXX-XXXX-XXXX-XXXX</code> key delivery for up to 3 devices</li>
+      </ul>
+    </div>
+
+    <form data-purchase-form style="display:grid;gap:12px">
+      <div>
+        <label for="buy-email" style="display:block;font-size:0.875rem;font-weight:600;margin-bottom:6px">Email for EV Pro Key delivery (optional)</label>
+        <input id="buy-email" name="buy_email" type="email" class="input" style="max-width:100%" placeholder="you@example.com">
+      </div>
+      <div class="btn-row" style="margin:4px 0 0">
+        <button type="submit" class="btn btn-primary" style="flex:1" data-modal-checkout>Continue to Checkout ($2.99)</button>
+        <a class="btn btn-secondary" href="/download.html">Start Free ($0)</a>
+      </div>
+      <p data-purchase-status style="margin:0;font-size:0.8125rem;color:var(--muted)">Processed via Razorpay (UPI, international cards, net banking) with zero hidden auto-renewals.</p>
+    </form>
+  </div>
+</div>
+
 <script src="/assets/app.js" defer></script>
+${has3d ? '<script type="module" src="/assets/earthvasi-3d.js"></script>' : ''}
 </body>
 </html>`;
 }
 
-function writePage(fname, { title, desc, body, ld = [], layout = 'prose', crumbs = null, prio = '0.7', noindex = false, ogType = 'website', hasProgress = false }) {
+function writePage(fname, { title, desc, body, ld = [], layout = 'prose', crumbs = null, prio = '0.7', noindex = false, ogType = 'website', hasProgress = false, has3d = false }) {
   const urlPath = '/' + fname.replace(/index\.html$/, '');
   const canonical = DOMAIN + urlPath;
   const allLd = [...ld];
@@ -230,7 +318,7 @@ function writePage(fname, { title, desc, body, ld = [], layout = 'prose', crumbs
   const html = buildHead({ title, desc, canonical, ogType, ld: allLd, noindex, hasProgress }) +
     buildHeader(urlPath) +
     inner +
-    buildFooter();
+    buildFooter(has3d);
   const outPath = path.join(OUT, fname);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, html, 'utf-8');
@@ -260,6 +348,28 @@ function pricingSectionHtml(showControls = true) {
   <div class="segmented" role="group" aria-label="Display currency">
     <button type="button" data-currency="usd" aria-pressed="true">USD ($)</button>
     <button type="button" data-currency="inr" aria-pressed="false">INR (₹)</button>
+  </div>
+</div>
+<div class="calc-card">
+  <div>
+    <span class="kicker">Interactive Quota &amp; Value Estimator</span>
+    <h3 style="margin-bottom:8px">Slide your daily AI usage</h3>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:0.9375rem">Local Companion Studio &amp; Qwen2.5 run free forever. Adjust how many Multi-Cloud Pro chats you want daily—one flat EV Pro Key covers up to 3 devices.</p>
+    <div style="display:flex;justify-content:space-between;font-size:0.875rem;font-weight:600;margin-bottom:6px">
+      <span>Daily Multi-Cloud AI volume</span>
+      <span data-calc-chats-val>120 cloud chats / day</span>
+    </div>
+    <input type="range" class="ev-range" min="10" max="120" step="10" value="120" data-calc-chats aria-label="Daily cloud chats estimator">
+  </div>
+  <div class="calc-metrics">
+    <div class="calc-metric-box">
+      <span style="font-size:0.75rem;color:var(--muted);display:block">Effective daily rate</span>
+      <strong style="font-size:1.35rem" data-calc-daily>$0.10 / day</strong>
+    </div>
+    <div class="calc-metric-box">
+      <span style="font-size:0.75rem;color:var(--muted);display:block">Selected Pro pass</span>
+      <strong style="font-size:1.35rem" data-calc-total>$2.99 / month</strong>
+    </div>
   </div>
 </div>` : ''}
 <div class="grid">
@@ -294,8 +404,8 @@ function pricingSectionHtml(showControls = true) {
       <li>Daily server-managed quotas: ${B.quota_chat} chats, ${B.quota_agent} agent/vision calls, ${B.quota_news} live news searches, ${B.quota_tts} neural TTS clips</li>
     </ul>
     <div class="btn-row" style="margin-bottom:0">
-      <a class="btn btn-primary" data-buy-monthly href="https://api.earthvasi.com/buy?plan=premium_monthly" rel="nofollow">Get Monthly</a>
-      <a class="btn btn-secondary" data-buy-yearly href="https://api.earthvasi.com/buy?plan=premium_yearly" rel="nofollow">Get Yearly</a>
+      <button type="button" class="btn btn-primary" data-buy-monthly data-open-purchase="monthly">Get Monthly</button>
+      <button type="button" class="btn btn-secondary" data-buy-yearly data-open-purchase="yearly">Get Yearly</button>
     </div>
   </div>
 </div>`;
@@ -364,6 +474,7 @@ writePage('index.html', {
   desc: 'Your living anime AI companion across Web/PWA, Android, and Windows PC. 100% offline free core (Companion Studio, 34 characters, Hinglish & 12 languages) + Multi-Cloud AI Pro.',
   layout: 'full',
   prio: '1.0',
+  has3d: true,
   ld: [
     ORG_LD,
     SITE_LD,
@@ -382,13 +493,16 @@ writePage('index.html', {
 <div class="wrap">
   <section class="hero">
     <div class="hero-copy">
-      <span class="kicker">EarthVasi v4.24.0 &middot; Web/PWA &middot; Android &middot; Windows PC</span>
+      <div class="hero-brand-row">
+        <img class="hero-emblem" src="/logo.png" alt="EarthVasi official logo" width="44" height="44">
+        <span class="kicker" style="margin:0">EarthVasi v4.24.0 &middot; Web/PWA &middot; Android &middot; Windows PC</span>
+      </div>
       <h1>Your living anime AI companion — 100% offline free tier + Multi-Cloud AI Pro</h1>
-      <p class="lead">An expressive animated companion that walks across your screen, sits on active windows, talks in Hinglish and 12+ languages, runs 100% offline wellness &amp; productivity tools free, and unlocks Gemini, OpenAI, and Claude routing with Pro.</p>
+      <p class="lead">An expressive animated companion that walks across your screen, sits on active windows, talks in Hinglish and 12+ languages, runs 100% offline wellness &amp; productivity tools free, and routes Gemini, OpenAI, and Claude on Pro.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="${esc(B.web_app_url || '/download.html#web')}">Launch Web App</a>
         <a class="btn btn-secondary" href="/download.html#windows">Download Windows PC</a>
-        <a class="btn btn-secondary" href="/download.html#android">Get Android APK / PWA</a>
+        <button type="button" class="btn btn-secondary" data-open-purchase="monthly">Buy Pro Key ($2.99)</button>
       </div>
       <div class="meta-line">
         <span>Zero user-exposed API keys</span>
@@ -400,7 +514,7 @@ writePage('index.html', {
     </div>
     <div class="hero-stage" aria-label="Interactive companion preview">
       <div class="stage-top">
-        <span style="font-weight:600;font-size:0.9rem">Live Companion Stage</span>
+        <span class="stage-brand"><img class="brand-logo" src="/logo.png" alt="" width="28" height="28">Live Companion Stage</span>
         <div class="segmented" role="group" aria-label="Character mood">
           <button type="button" data-mood-toggle="happy" aria-pressed="true">Happy</button>
           <button type="button" data-mood-toggle="neutral" aria-pressed="false">Focused</button>
@@ -438,30 +552,245 @@ writePage('index.html', {
   </div>
 </div>
 
+<section class="s alt" id="scroll-3d-section" data-3d-scroll-section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Interactive 3D Architecture &middot; Scroll to Explore</span>
+        <h2>Scroll to inspect the EarthVasi Orbital Companion Core</h2>
+      </div>
+      <a href="/features.html">Full technical architecture &rarr;</a>
+    </div>
+    <div class="three-showcase">
+      <div class="three-sticky-col">
+        <div class="three-viewport">
+          <div class="three-badge-top">
+            <img src="/logo.png" alt="EarthVasi" width="22" height="22">
+            <span>EarthVasi 3D Core &middot; Drag to Orbit</span>
+          </div>
+          <div class="three-canvas-host" data-three-mount></div>
+          <div class="three-fallback hidden" data-three-fallback>
+            <img src="/logo.png" alt="EarthVasi Core Emblem" width="96" height="96">
+            <strong>Interactive 3D Core Preview</strong>
+            <p style="margin:0;font-size:0.875rem;color:#94a3b8;max-width:34ch">WebGL is currently paused in this browser. Explore the 4 architectural layers beside this frame.</p>
+          </div>
+          <div class="three-dock" data-3d-dock>
+            <button type="button" class="three-dock-toggle" data-3d-dock-toggle aria-expanded="true">▾ Hide Controls</button>
+            <div class="three-dock-body">
+              <div class="three-dock-row">
+                <label class="three-slider-wrap">
+                  <span>Explode</span>
+                  <input type="range" class="ev-range" min="0" max="100" value="0" data-3d-explode aria-label="Exploded layer separation">
+                  <span data-3d-explode-val>0%</span>
+                </label>
+                <div class="three-chip-group" role="group" aria-label="Material finish">
+                  <button type="button" class="three-chip" data-3d-finish="pearl" aria-pressed="true">Pearl</button>
+                  <button type="button" class="three-chip" data-3d-finish="obsidian" aria-pressed="false">Obsidian</button>
+                  <button type="button" class="three-chip" data-3d-finish="emerald" aria-pressed="false">Emerald</button>
+                </div>
+              </div>
+              <div class="three-dock-row">
+                <div class="three-chip-group" role="group" aria-label="Camera angle presets">
+                  <button type="button" class="three-chip" data-3d-preset="hero" aria-pressed="true">Hero</button>
+                  <button type="button" class="three-chip" data-3d-preset="orbit" aria-pressed="false">Orbit</button>
+                  <button type="button" class="three-chip" data-3d-preset="core" aria-pressed="false">Core</button>
+                  <button type="button" class="three-chip" data-3d-preset="exploded" aria-pressed="false">Exploded</button>
+                </div>
+                <button type="button" class="three-chip" data-3d-spin aria-pressed="true">Auto-Spin On</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="three-chapters">
+        <div class="three-chapter is-active" data-3d-chapter="0">
+          <span class="card-num">01. LIVING COMPANION SHELL</span>
+          <h3>Sculpted visor, audio pods &amp; orbital halo</h3>
+          <p>Inspired by the official EarthVasi emblem, the outer shell adapts to your chosen mood, theme, or custom uploaded photo pack—floating gracefully above any screen.</p>
+        </div>
+        <div class="three-chapter" data-3d-chapter="1">
+          <span class="card-num">02. ZERO-API LOCAL CORE</span>
+          <h3>On-device Earth Core &amp; Companion Studio</h3>
+          <p>Inside the gimbal sits the local brain: IndexedDB storage, Quick Kharcha ledger, Focus HUD, Web Audio soundscapes, and optional Qwen2.5 WebGPU or Windows Ollama.</p>
+        </div>
+        <div class="three-chapter" data-3d-chapter="2">
+          <span class="card-num">03. THREE-PLATFORM SATELLITES</span>
+          <h3>Web/PWA, Android Overlay &amp; Windows PC</h3>
+          <p>Three synchronized platform nodes orbit together—giving you instant browser PWA, an Android floating overlay pet, and the Windows taskbar companion under one EV Pro Key.</p>
+        </div>
+        <div class="three-chapter" data-3d-chapter="3">
+          <span class="card-num">04. MULTI-CLOUD AI ROUTING</span>
+          <h3>Server-side Gemini, OpenAI &amp; Claude switch</h3>
+          <p>Drag the Explode slider or scroll down to separate the layers: Pro passes switch seamlessly between top cloud models with Vision, PDF Q&amp;A, and live Search citations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="companions">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Meet Your Companions &middot; First-Person Interactive Intro</span>
+        <h2>Every companion introduces itself right on stage</h2>
+      </div>
+      <a href="/characters.html">Explore all 34+ companions &rarr;</a>
+    </div>
+
+    <div class="char-spotlight" data-char-spotlight>
+      <div class="char-spot-visual" data-spot-visual>
+        <img data-spot-img src="/img/sakura-happy.svg" alt="Sakura AI companion portrait" width="210" height="230">
+        <div class="segmented" role="group" aria-label="Spotlight character expression" style="margin-top:12px">
+          <button type="button" data-mood-toggle="happy" aria-pressed="true">Happy</button>
+          <button type="button" data-mood-toggle="neutral" aria-pressed="false">Focused</button>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>
+            <h3 data-spot-name style="font-size:1.65rem;margin:0">Sakura</h3>
+            <p data-spot-meta style="margin:4px 0 0;font-size:0.875rem;color:var(--muted)">Energetic Organizer &middot; Web/PWA &middot; Android &middot; Windows PC</p>
+          </div>
+          <span data-spot-counter style="font-size:0.8125rem;font-weight:600;color:var(--muted)">1 / 6</span>
+        </div>
+
+        <div class="char-speech-bubble">
+          <blockquote data-spot-quote>"Hi! I'm Sakura — I keep your Focus HUD sprints sharp, play offline rain soundscapes, celebrate your habit streaks, and brief you on today's tasks in seconds."</blockquote>
+        </div>
+
+        <div class="char-slider-controls">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" data-char-speak>Hear Voice Intro</button>
+            <a class="btn btn-secondary btn-sm" href="/download.html">Adopt &amp; Download Free</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-purchase="monthly">Pro Neural Voice</button>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn btn-secondary btn-sm" data-char-prev aria-label="Previous companion">&larr; Prev</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-char-next aria-label="Next companion">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="char-strip" role="group" aria-label="Select a companion to meet">
+      <button type="button" class="char-thumb" data-char-thumb="0" aria-pressed="true">
+        <img src="/img/sakura-happy.svg" alt="Sakura" width="70" height="76">
+        <strong>Sakura</strong>
+        <span>Organizer</span>
+      </button>
+      <button type="button" class="char-thumb" data-char-thumb="1" aria-pressed="false">
+        <img src="/img/aarav-happy.svg" alt="Aarav" width="70" height="76">
+        <strong>Aarav</strong>
+        <span>Tech Lead</span>
+      </button>
+      <button type="button" class="char-thumb" data-char-thumb="2" aria-pressed="false">
+        <img src="/img/mochi-happy.svg" alt="Mochi" width="70" height="76">
+        <strong>Mochi</strong>
+        <span>Android Pet</span>
+      </button>
+      <button type="button" class="char-thumb" data-char-thumb="3" aria-pressed="false">
+        <img src="/img/luna-happy.svg" alt="Luna" width="70" height="76">
+        <strong>Luna</strong>
+        <span>Study Coach</span>
+      </button>
+      <button type="button" class="char-thumb" data-char-thumb="4" aria-pressed="false">
+        <img src="/img/ember-happy.svg" alt="Ember" width="70" height="76">
+        <strong>Ember</strong>
+        <span>Voice Pro</span>
+      </button>
+      <button type="button" class="char-thumb" data-char-thumb="5" aria-pressed="false">
+        <img src="/img/meera-happy.svg" alt="Meera" width="70" height="76">
+        <strong>Meera</strong>
+        <span>Wellness</span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <section class="s alt">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="kicker">Unified v4.24.0 Ecosystem</span>
-        <h2>3 platforms, one privacy-first companion</h2>
+        <span class="kicker">Unified v4.24.0 Ecosystem Slider</span>
+        <h2>Swipe across Web, Android, Windows PC &amp; Multi-Cloud AI</h2>
       </div>
-      <a href="/download.html">Download or launch now &rarr;</a>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" class="btn btn-secondary btn-sm" data-eco-prev aria-label="Previous slide">&larr;</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-eco-next aria-label="Next slide">&rarr;</button>
+      </div>
     </div>
-    <div class="grid">
-      <div class="card">
-        <span class="card-num">01. WEB APP / INSTALLABLE PWA</span>
-        <h3>Instant browser launch + optional WebGPU AI</h3>
-        <p>Launch instantly in Chrome, Edge, or Safari with Service Worker <code>v4.24.0</code> offline caching and optional on-device <code>Qwen2.5-0.5B-Instruct</code> (4-bit via WebGPU/WASM in a Web Worker, ~400 MB one-time cache).</p>
+
+    <div class="eco-slider-shell">
+      <div class="eco-slider-viewport">
+        <div class="eco-slider-track" data-eco-track>
+          <div class="eco-slide">
+            <div>
+              <span class="card-num">01. WEB APP / INSTALLABLE PWA</span>
+              <h3 style="font-size:1.5rem">Instant browser launch + optional WebGPU AI</h3>
+              <p>Launch instantly in Chrome, Edge, or Safari with Service Worker <code>v4.24.0</code> offline caching and optional on-device <code>Qwen2.5-0.5B-Instruct</code> (4-bit via WebGPU/WASM in a Web Worker, ~400 MB one-time cache).</p>
+              <div class="btn-row" style="margin-bottom:0">
+                <a class="btn btn-primary btn-sm" href="${esc(B.web_app_url || '/download.html#web')}">Launch Web App</a>
+                <a class="btn btn-secondary btn-sm" href="/download.html#web">PWA Setup</a>
+              </div>
+            </div>
+            <div class="media-frame">
+              <img src="/og.jpg" alt="EarthVasi Web PWA dashboard view" width="1280" height="720" loading="lazy">
+            </div>
+          </div>
+
+          <div class="eco-slide">
+            <div>
+              <span class="card-num">02. ANDROID FLOATING OVERLAY PET</span>
+              <h3 style="font-size:1.5rem">Floats over every app with system awareness</h3>
+              <p>Your companion wanders across your Android screen above every app, auto-starts on boot, monitors calls/screen context on request, boosts app cache, and scrolls reels hands-free.</p>
+              <div class="btn-row" style="margin-bottom:0">
+                <a class="btn btn-primary btn-sm" href="${esc(B.android_url)}">Download Android APK</a>
+                <a class="btn btn-secondary btn-sm" href="/download.html#android">Android Guide</a>
+              </div>
+            </div>
+            <div class="char-spot-visual" style="min-height:220px">
+              <img src="/img/mochi-happy.svg" alt="Mochi Android floating overlay pet" width="160" height="170" loading="lazy">
+            </div>
+          </div>
+
+          <div class="eco-slide">
+            <div>
+              <span class="card-num">03. WINDOWS PC DESKTOP PET (ANIME-AI-PC)</span>
+              <h3 style="font-size:1.5rem">Taskbar walker, Whisper STT &amp; local Ollama</h3>
+              <p>Walks across your Windows taskbar, perches on active windows, logs your activity journal ("what was I doing?"), cleans slow PC caches, runs local Whisper + <code>Ollama gemma2:2b</code>, and updates via OTA.</p>
+              <div class="btn-row" style="margin-bottom:0">
+                <a class="btn btn-primary btn-sm" href="${esc(B.windows_url)}">Download Windows PC</a>
+                <a class="btn btn-secondary btn-sm" href="/download.html#windows">PC Guide</a>
+              </div>
+            </div>
+            <div class="char-spot-visual" style="min-height:220px">
+              <img src="/img/aarav-happy.svg" alt="Aarav Windows PC desktop pet" width="160" height="190" loading="lazy">
+            </div>
+          </div>
+
+          <div class="eco-slide">
+            <div>
+              <span class="card-num">04. MULTI-CLOUD AI PRO ROUTER</span>
+              <h3 style="font-size:1.5rem">Gemini, OpenAI GPT &amp; Claude in one Pro Key</h3>
+              <p>Switch seamlessly with <code>Auto</code> fallback, attach PDFs, images, code, or CSV via drag-and-drop or <code>Ctrl+V</code>, browse live Search citations, and practice languages with Neural Voice.</p>
+              <div class="btn-row" style="margin-bottom:0">
+                <button type="button" class="btn btn-primary btn-sm" data-open-purchase="monthly">Get EV Pro Key ($2.99)</button>
+                <a class="btn btn-secondary btn-sm" href="/pricing.html">Compare Plans</a>
+              </div>
+            </div>
+            <div class="char-spot-visual" style="min-height:220px">
+              <img src="/logo.png" alt="EarthVasi Pro Multi-Cloud emblem" style="height:150px;border-radius:20px" width="150" height="150" loading="lazy">
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <span class="card-num">02. ANDROID FLOATING PET</span>
-        <h3>Floats over apps with system awareness</h3>
-        <p>Your companion wanders across your Android screen above every app, auto-starts on boot, offers call and screen awareness, includes a cache booster, and delivers native voice &amp; notifications.</p>
-      </div>
-      <div class="card">
-        <span class="card-num">03. WINDOWS PC DESKTOP PET</span>
-        <h3>Taskbar walker, Whisper STT &amp; Ollama</h3>
-        <p><code>anime-ai-pc</code> walks across your taskbar, sits on active windows, tracks your cursor and activity journal ("what was I doing?"), runs local Whisper + <code>Ollama gemma2:2b</code>, controls apps, and auto-updates via OTA.</p>
+
+      <div class="segmented" role="group" aria-label="Ecosystem slides" style="margin-top:16px">
+        <button type="button" data-eco-dot="0" aria-pressed="true">01. Web / PWA</button>
+        <button type="button" data-eco-dot="1" aria-pressed="false">02. Android Pet</button>
+        <button type="button" data-eco-dot="2" aria-pressed="false">03. Windows PC</button>
+        <button type="button" data-eco-dot="3" aria-pressed="false">04. Multi-Cloud Pro</button>
       </div>
     </div>
   </div>
@@ -472,15 +801,22 @@ writePage('index.html', {
     <div class="section-head">
       <div>
         <span class="kicker">Companion Studio (100% Offline Free Suite)</span>
-        <h2>Wellness, habits, expenses, and room decor—all local</h2>
+        <h2>Wellness, habits, expenses, and live Web Audio—all local</h2>
       </div>
       <a href="/features.html#studio">Explore full offline core &rarr;</a>
     </div>
     <div class="bento">
       <div class="card">
-        <span class="card-num">WEB AUDIO SYNTH</span>
+        <span class="card-num">LIVE WEB AUDIO SYNTH DEMO</span>
         <h3>Ambient Focus Soundscapes</h3>
-        <p>Procedural Web Audio API synthesizer generating Rain, Ocean Waves, Forest Wind, and Focus Hum with a live volume slider—zero external audio files.</p>
+        <p>Procedural Web Audio API synthesizer generating Rain, Ocean Waves, Forest Wind, and Focus Hum with zero external files. Try the offline rain generator live:</p>
+        <div style="display:grid;gap:10px;margin-top:12px">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" data-sound-toggle aria-pressed="false">Play Rain Preview</button>
+            <span style="font-size:0.8125rem;color:var(--muted)" data-sound-vol-label>35%</span>
+          </div>
+          <input type="range" class="ev-range" min="0" max="100" value="35" data-sound-vol aria-label="Ambient rain volume">
+        </div>
       </div>
       <div class="card">
         <span class="card-num">GUIDED WELLNESS</span>
@@ -610,7 +946,45 @@ writePage('index.html', {
   </div>
 </section>
 
-<section class="s">
+<section class="s" id="community">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Community &amp; Live Reels</span>
+        <h2>Follow @earthvasee on Instagram</h2>
+      </div>
+      <a href="https://www.instagram.com/earthvasee/" target="_blank" rel="noopener">Open @earthvasee &rarr;</a>
+    </div>
+    <div class="social-grid">
+      <div class="card ig-card">
+        <span class="card-num">OFFICIAL PROFILE</span>
+        <h3>@earthvasee</h3>
+        <div class="ig-frame-wrap is-profile">
+          <iframe src="https://www.instagram.com/earthvasee/embed/" title="EarthVasi (@earthvasee) Instagram profile" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <a class="ig-link" href="https://www.instagram.com/earthvasee/" target="_blank" rel="noopener">View full Instagram profile &rarr;</a>
+      </div>
+      <div class="card ig-card">
+        <span class="card-num">TODAY&apos;S REEL &middot; DEC 4, 2026</span>
+        <h3>AI assistant that works with no internet</h3>
+        <div class="ig-frame-wrap">
+          <iframe src="https://www.instagram.com/reel/DghsQpws0AD/embed/" title="EarthVasi Reel: AI assistant that works with no internet" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <a class="ig-link" href="https://www.instagram.com/reel/DghsQpws0AD/" target="_blank" rel="noopener">Watch reel on Instagram &rarr;</a>
+      </div>
+      <div class="card ig-card">
+        <span class="card-num">YESTERDAY&apos;S REEL &middot; DEC 3, 2026</span>
+        <h3>POV: your AI assistant actually does things</h3>
+        <div class="ig-frame-wrap">
+          <iframe src="https://www.instagram.com/reel/DgeyruuBY0x/embed/" title="EarthVasi Reel: POV your AI assistant actually does things" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <a class="ig-link" href="https://www.instagram.com/reel/DgeyruuBY0x/" target="_blank" rel="noopener">Watch reel on Instagram &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
   <div class="wrap">
     <div class="section-head">
       <div>
@@ -719,7 +1093,11 @@ writePage('characters.html', {
     <img data-stage-char="${c.id}" src="/img/${c.id}-happy.svg" alt="${c.name} animated assistant character" width="170" height="170" loading="lazy">
     <h3>${c.name}</h3>
     <span class="kicker" style="margin-bottom:6px">${c.role}</span>
-    <p style="font-size:0.9375rem;color:var(--muted);margin:0">${c.bio}</p>
+    <p style="font-size:0.9375rem;color:var(--muted);margin:0 0 12px">${c.bio}</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button type="button" class="btn btn-secondary btn-sm" data-speak-char="${c.id}">Hear Intro</button>
+      <a class="btn btn-primary btn-sm" href="/download.html">Download</a>
+    </div>
   </div>`).join('')}
 </div>
 
@@ -757,6 +1135,10 @@ writePage('download.html', {
   ],
   body: `
 <div class="crumbs"><a href="/">Home</a> &rsaquo; Download</div>
+<div class="hero-brand-row">
+  <img class="hero-emblem" src="/logo.png" alt="EarthVasi logo" width="44" height="44">
+  <span class="kicker" style="margin:0">Official EarthVasi Releases &middot; v4.24.0</span>
+</div>
 <h1>Launch or download EarthVasi v4.24.0</h1>
 <p class="lead">One living companion across Web/PWA, Windows PC, and Android. Zero accounts and zero Cloud APIs required to start.</p>
 
@@ -1237,6 +1619,7 @@ writePage('404.html', {
   desc: 'The requested page could not be found on EarthVasi.',
   noindex: true,
   body: `
+<img class="cta-logo" src="/logo.png" alt="EarthVasi logo" width="64" height="64" style="margin:0 0 12px">
 <h1>Page not found</h1>
 <p class="lead">The link you followed may have moved or been retired during our global English upgrade.</p>
 <div class="btn-row">
@@ -1370,7 +1753,7 @@ fs.writeFileSync(
     theme_color: '#0f766e',
     icons: [
       { src: '/logo.png', sizes: '200x200', type: 'image/png', purpose: 'any' },
-      { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }
+      { src: '/apple-touch-icon.png', sizes: '200x200', type: 'image/png', purpose: 'maskable' }
     ]
   }, null, 2),
   'utf-8'
@@ -1399,6 +1782,8 @@ const redirectsTxt = `/hi.html / 301
 /guides/ /blog/ 301
 /guides /blog/ 301
 /og.png /og.jpg 301
+/favicon.ico /logo.png 301
+/favicon.svg /logo.png 301
 `;
 fs.writeFileSync(path.join(OUT, '_redirects'), redirectsTxt, 'utf-8');
 

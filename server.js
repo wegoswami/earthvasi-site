@@ -36,7 +36,9 @@ const LEGACY_REDIRECTS = {
   '/guides/hinglish-voice-commands-list.html': '/blog/voice-commands-list/',
   '/guides/hindi-voice-assistant-for-pc.html': '/blog/voice-assistant-for-windows-pc/',
   '/guides/ai-tutor-for-students-hindi.html': '/blog/ai-tutor-for-students/',
-  '/og.png': '/og.jpg'
+  '/og.png': '/og.jpg',
+  '/favicon.ico': '/logo.png',
+  '/favicon.svg': '/logo.png'
 };
 
 app.use((req, res, next) => {
